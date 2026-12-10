@@ -342,3 +342,19 @@ body { line-height: 1.65; -webkit-font-smoothing: antialiased; }
 main h3 { letter-spacing: -0.015em; }
 .section-header .eyebrow, .eyebrow { font-family: var(--pb-display); letter-spacing: 0.14em; }
 .btn, .btn-sm { font-family: var(--pb-display); }
+
+/* Genuine team photo + "On the Job" video clips */
+.pb-team img { object-position: center 30%; }
+.pb-jobs { margin-top: 48px; }
+.pb-jobs-title { font-size: 1.25rem; margin: 0 0 18px; }
+.pb-jobs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 24px; }
+.pb-job-video { aspect-ratio: 9 / 16; max-height: 460px; overflow: hidden; background: var(--pb-stone); }
+.pb-job-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pb-job .pb-project-body { padding: 16px 18px; }
+.pb-job h3 { font-size: 1rem; }
+.pb-job p { font-size: 0.875rem; }
+.pb-jobs[hidden], .pb-jobs:not(:has(.pb-project:not([hidden]))) { display: none; }
+
+/* About page: show the logo at the top of the team photo */
+img[src*="images/team/"] { object-position: center 6%; }
+.hero-media:has(img[src*="images/team/"]) { aspect-ratio: 4 / 5; max-width: 460px; justify-self: center; width: 100%; }
