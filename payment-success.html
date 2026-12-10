@@ -16,9 +16,9 @@
 <meta name="apple-mobile-web-app-title" content="Brilliant Beacon">
 
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
-<link rel="stylesheet" href="css/premium.css?v=20261210g">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.min.css?v=20261210h">
 <!-- Plausible Analytics: cookie-free, no personal data collected, no consent banner required under UK PECR/GDPR. -->
 <script defer data-domain="brilliantbeaconservices.co.uk" src="https://plausible.io/js/script.js"></script>
 <!-- Cloudflare Web Analytics -->
@@ -30,7 +30,7 @@
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html">
-      <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
+      <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services logo" width="119" height="58"></picture>
       <span class="visually-hidden">Brilliant Beacon Services</span>
     </a>
     <a class="header-phone" href="tel:+447448139783" aria-label="Call Brilliant Beacon Services on +44 7448 139783"><span class="header-phone-icon" aria-hidden="true">📞</span><span class="header-phone-text">+44 7448 139783</span></a>
@@ -50,7 +50,7 @@
     <p><strong>Paid by card?</strong> Stripe will email a receipt to the address you entered, and our team is notified automatically once the payment is confirmed.</p>
     <p><strong>Chose bank transfer?</strong> Your payment is not complete until the money arrives. Please send the transfer using the bank details and reference Stripe showed you (they are also in the email Stripe sent you). We'll confirm by email once the funds have cleared, which can take up to a few working days.</p>
     <p>If you have any questions, please <a href="contact.html">contact us</a>.</p>
-    <div class="hero-actions" style="justify-content:center; margin-top: var(--space-6);">
+    <div class="hero-actions u-actions-center">
       <a class="btn btn-primary" href="index.html">Return to Homepage</a>
     </div>
   </div>
