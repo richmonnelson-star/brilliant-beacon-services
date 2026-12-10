@@ -31,7 +31,7 @@
 <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="images/stock/hero-victorian-hall-poster.jpg" media="(min-width: 701px)" fetchpriority="high">
 <link rel="preload" as="image" type="image/webp" imagesrcset="images/stock/bb-hero-georgian-terrace-640.webp 640w, images/stock/bb-hero-georgian-terrace-1280.webp 1280w" imagesizes="100vw" media="(max-width: 700px)" fetchpriority="high">
-<link rel="stylesheet" href="css/site.min.css?v=20261210i">
+<link rel="stylesheet" href="css/site.min.css?v=20261210k">
 
 <!-- Structured data: LocalBusiness. -->
 <script type="application/ld+json">
@@ -364,10 +364,14 @@
         <h2 class="pb-h2" id="reviews-title">What Our Customers Say</h2>
         <p class="pb-lead">We only share genuine reviews from real customers, with their permission. Had work done with us recently? We'd love to hear how it went.</p>
       </div>
-      <div class="pb-review-box">
+      <div class="pb-review-box" id="home-reviews-empty">
         <p>Customer reviews will appear here as they are published.</p>
-        <a class="pb-btn pb-btn-outline" href="mailto:info@brilliantbeaconservices.co.uk?subject=Feedback%20for%20Brilliant%20Beacon%20Services">Share your feedback</a>
+        <a class="pb-btn pb-btn-outline" href="reviews.html#leave-review">Leave a review</a>
       </div>
+    </div>
+    <div class="pb-wrap">
+      <div class="pb-review-grid pb-review-grid-home" data-reviews data-reviews-limit="3" data-reviews-empty="home-reviews-empty" hidden></div>
+      <p class="pb-reviews-more"><a class="pb-link" href="reviews.html">Read all reviews or leave your own →</a></p>
     </div>
   </section>
 
@@ -583,6 +587,7 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="index.html#projects">Our Projects</a></li>
           <li><a href="index.html#areas">Service Areas</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
           <li><a href="faq.html">FAQ</a></li>
           <li><a href="payment.html">Make a Payment</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -639,6 +644,7 @@
 
 <script src="js/main.js" defer></script>
 <script src="js/contact.js?v=20261210" defer></script>
+<script src="js/reviews.js?v=20261210" defer></script>
 <script src="js/chatbot.js" defer></script>
 <script src="js/premium.js?v=20261210b" defer></script>
 </body>

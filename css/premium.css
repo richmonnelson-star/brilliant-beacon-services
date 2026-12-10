@@ -433,3 +433,45 @@ img[src*="images/team/"] { object-position: center 6%; }
   .pb-svc-split { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .pb-svc-list { grid-template-columns: 1fr; } }
+
+/* ---- Reviews ---- */
+.pb-page-hero { background: var(--pb-navy); color: #fff; padding: clamp(56px, 8vw, 104px) 0; }
+.pb-page-hero .pb-wrap { display: flex; flex-direction: column; gap: 18px; max-width: 860px; }
+.pb-page-hero h1 { font-family: var(--pb-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; letter-spacing: -0.03em; color: #fff; margin: 0; }
+.pb-page-hero p { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--pb-muted-on-dark); max-width: 640px; }
+.pb-page-hero .pb-eyebrow { color: var(--pb-gold); }
+.pb-review-summary { color: #fff !important; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pb-stars { display: inline-flex; gap: 2px; font-size: 1.05rem; line-height: 1; letter-spacing: 0; }
+.pb-stars .on { color: var(--pb-gold); }
+.pb-stars .off { color: var(--pb-line); }
+.pb-review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.pb-review-grid-home { margin-top: 40px; }
+.pb-review { background: var(--pb-ivory); border: 1px solid var(--pb-stone); padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+.pb-review blockquote { margin: 0; }
+.pb-review blockquote p { margin: 0; color: var(--pb-charcoal); line-height: 1.7; white-space: pre-line; }
+.pb-review footer { display: flex; flex-direction: column; gap: 2px; margin-top: auto; font-size: 0.875rem; color: var(--pb-muted); }
+.pb-review footer strong { font-family: var(--pb-display); color: var(--pb-navy); font-size: 0.9375rem; }
+.pb-reviews-more { margin: 24px 0 0; }
+.pb-reviews-more:empty, [data-reviews][hidden] + .pb-reviews-more { display: none; }
+.pb-review-empty { max-width: 640px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 24px 0; }
+.pb-review-empty h3 { font-family: var(--pb-display); color: var(--pb-navy); margin: 0; font-size: 1.375rem; }
+.pb-review-empty p { margin: 0; color: var(--pb-muted); line-height: 1.7; }
+.pb-review-promise { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; color: var(--pb-muted-on-dark); font-size: 0.9375rem; }
+.pb-review-promise li { padding-left: 22px; position: relative; }
+.pb-review-promise li::before { content: ""; position: absolute; left: 2px; top: 0.5em; width: 8px; height: 5px; border-left: 2px solid var(--pb-gold); border-bottom: 2px solid var(--pb-gold); transform: rotate(-45deg); }
+.pb-rating { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.pb-rating legend { padding: 0; margin-bottom: 8px; color: var(--pb-charcoal); font-family: var(--pb-display); font-weight: 600; font-size: 0.8125rem; }
+.pb-star-input { display: inline-flex; flex-direction: row-reverse; gap: 4px; }
+.pb-star-input input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pb-star-input label { cursor: pointer; font-size: 2rem; line-height: 1; color: var(--pb-line); transition: color .15s ease; padding: 2px; }
+.pb-star-input label:hover, .pb-star-input label:hover ~ label,
+.pb-star-input input:checked ~ label { color: var(--pb-gold); }
+.pb-star-input input:focus-visible + label { outline: 2px solid var(--pb-navy); outline-offset: 2px; }
+.pb-rating.has-error .error-message { display: block; }
+.pb-consent { display: flex; gap: 12px; align-items: flex-start; }
+.pb-consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--pb-navy); }
+.pb-consent label { font-family: var(--pb-sans); font-weight: 400; font-size: 0.875rem; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .pb-star-input label { transition: none; } }
+
+/* Anything marked hidden in HTML must stay hidden, whatever display a class sets */
+[hidden] { display: none !important; }
