@@ -21,18 +21,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/images/logo/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b1e3c">
+<meta name="theme-color" content="#17283D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Brilliant Beacon">
 
-<!-- Fonts: Montserrat for headings/buttons, Lato for body text -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/premium.css?v=20261210">
 
 <!-- Structured data: LocalBusiness. -->
 <script type="application/ld+json">
@@ -79,350 +76,407 @@
 <script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "106e333c2b1341048448f47aedfb4e5a"}'></script>
 <!-- End Cloudflare Web Analytics -->
 </head>
-<body>
+<body data-form-source="Homepage Quote Form">
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html">
-      <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-      <span class="visually-hidden">Brilliant Beacon Services</span>
+<div class="pb-utility">
+  <div class="pb-wrap">
+    <span class="pb-utility-hours">Monday – Saturday, 7am – 9pm · London-based, working across the UK</span>
+    <span class="pb-utility-links"><a href="tel:+447448139783">+44 7448 139783</a><a href="mailto:info@brilliantbeaconservices.co.uk">info@brilliantbeaconservices.co.uk</a><a href="payment.html">Make a Payment</a></span>
+  </div>
+</div>
+<header class="pb-header">
+  <div class="pb-wrap">
+    <a class="pb-brand" href="index.html" aria-label="Brilliant Beacon Services home">
+      <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="119" height="58"></picture>
     </a>
-
-    <a class="header-phone" href="tel:+447448139783" aria-label="Call Brilliant Beacon Services on +44 7448 139783"><span class="header-phone-icon" aria-hidden="true">📞</span><span class="header-phone-text">+44 7448 139783</span></a>
-
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
-      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-    </button>
-
-    <nav class="main-nav" id="main-nav" aria-label="Primary">
+    <button class="pb-nav-toggle" type="button" aria-expanded="false" aria-controls="pb-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="pb-nav" id="pb-nav" aria-label="Primary">
       <ul>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a class="pb-nav-link" href="index.html" aria-current="page">Home</a></li>
+        <li><a class="pb-nav-link" href="about.html">About Us</a></li>
+        <li class="pb-has-sub">
+          <button class="pb-sub-toggle" type="button" aria-expanded="false" aria-controls="pb-sub-services">Services <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#B89B62" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <ul class="pb-sub" id="pb-sub-services">
+            <li><a href="services.html#home-maintenance">Home Maintenance</a></li>
+            <li><a href="services.html#cleaning">Cleaning Services</a></li>
+            <li><a href="services.html#painting">Painting &amp; Decorating</a></li>
+            <li><a href="services.html#wardrobe-repair-assembly">Wardrobe Repair &amp; Assembly</a></li>
+            <li><a href="services.html">Home Improvements</a></li>
+            <li><a href="services.html">All services</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-nav-link" href="index.html#projects">Our Projects</a></li>
+        <li><a class="pb-nav-link" href="index.html#areas">Service Areas</a></li>
+        <li><a class="pb-nav-link" href="contact.html">Contact</a></li>
       </ul>
-      <div class="nav-cta">
-        <a class="btn btn-secondary on-light btn-sm" href="payment.html">Make a Payment</a>
-        <a class="btn btn-primary btn-sm" href="contact.html">Get a Quote</a>
-      </div>
+      <a class="pb-btn pb-btn-gold" href="#quote">Request a Quote</a>
+      <a class="pb-nav-phone" href="tel:+447448139783">Call +44 7448 139783</a>
     </nav>
   </div>
-  <div class="nav-backdrop"></div>
 </header>
+<div class="pb-nav-backdrop"></div>
 
 <main id="main">
 
   <!-- HERO -->
-  <section class="hero hero-fullbleed">
-    <div class="hero-slider" id="hero-slider" aria-roledescription="carousel" aria-label="Examples of our work">
-      <div class="hero-slides">
-        <figure class="hero-slide is-active">
-          <img src="images/hero/hero-home-maintenance-cabinet-repair.jpg" alt="Home maintenance technician repairing a kitchen cabinet using a toolkit." style="object-position: center 40%;">
-          <figcaption>Home Maintenance</figcaption>
-        </figure>
-        <figure class="hero-slide">
-          <img src="images/services/cleaning-spray-bottle.jpg" alt="Cleaner wearing rubber gloves, holding a spray bottle and cloth, ready to clean a room.">
-          <figcaption>Cleaning</figcaption>
-        </figure>
-        <figure class="hero-slide">
-          <img src="images/hero/hero-wardrobe-walkin-closet.jpg" alt="Beautifully finished walk-in wardrobe with fitted shelving, drawers and a full-length mirror.">
-          <figcaption>Wardrobe Repair &amp; Assembly</figcaption>
-        </figure>
-        <figure class="hero-slide">
-          <img src="images/hero/hero-painting-roller-house.jpg" alt="Painter holding a roller in front of a house ready for exterior painting work.">
-          <figcaption>Painting</figcaption>
-        </figure>
+  <section class="pb-hero" aria-labelledby="hero-title">
+    <div class="pb-hero-copy">
+      <div>
+        <span class="pb-eyebrow pb-light">Property Maintenance · Cleaning · Home Improvements</span>
+        <h1 id="hero-title">Professional Property Care. Quality You Can Trust.</h1>
+        <p>From everyday property maintenance to cleaning, painting and home improvements, Brilliant Beacon Services helps keep your property looking its best.</p>
+        <div class="pb-hero-actions">
+          <a class="pb-btn pb-btn-gold" href="#quote">Request a Free Quote</a>
+          <a class="pb-btn pb-btn-ghost" href="#services">Explore Our Services</a>
+        </div>
       </div>
-      <button type="button" class="hero-slider-btn prev" aria-label="Previous slide" aria-controls="hero-slider">&#10094;</button>
-      <button type="button" class="hero-slider-btn next" aria-label="Next slide" aria-controls="hero-slider">&#10095;</button>
-      <div class="hero-slider-counter" id="hero-slider-counter" aria-live="polite">Slide 1 of 4</div>
-      <div class="hero-slider-dots" role="tablist" aria-label="Choose slide"></div>
     </div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <div class="hero-text-slide is-active" data-slide="0">
-        <span class="hero-badge">Home Maintenance &amp; Property Care</span>
-        <h1>Reliable Home Maintenance You Can Count On</h1>
-        <p class="lead">Based in London and serving homeowners across the UK, we help keep properties in excellent condition — done properly, the first time.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Get a Quote</a>
-          <a class="btn btn-secondary" href="contact.html">Contact Us</a>
+    <div class="pb-hero-media">
+      <video class="pb-hero-video" autoplay muted loop playsinline preload="metadata" poster="images/stock/hero-victorian-hall-poster.jpg" aria-hidden="true" tabindex="-1">
+        <source src="media/hero-victorian-hall-1920.mp4" type="video/mp4" media="(min-width: 1400px)">
+        <source src="media/hero-victorian-hall-1280.mp4" type="video/mp4">
+      </video>
+      <button class="pb-video-toggle" type="button" aria-pressed="false" aria-label="Pause background video">
+        <svg class="pb-icon-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+        <svg class="pb-icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- TRUST: verified facts only -->
+  <section class="pb-trust" aria-label="Company facts">
+    <ul>
+      <li><strong>Registered UK company</strong><span>Companies House no. 17156886</span></li>
+      <li><strong>London office</strong><span>128 City Road, EC1V 2NX</span></li>
+      <li><strong>Open six days a week</strong><span>Monday – Saturday, 7am – 9pm</span></li>
+      <li><strong>Free, no-obligation quotes</strong><span>Clear pricing before work starts</span></li>
+      <li><strong>Secure online payment</strong><span>Card, Apple Pay, Google Pay, bank</span></li>
+    </ul>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="pb-section pb-services" id="services" aria-labelledby="services-title">
+    <div class="pb-wrap">
+      <div class="pb-section-head">
+        <div>
+          <span class="pb-eyebrow">Our Services</span>
+          <h2 class="pb-h2" id="services-title">Everything your property needs, handled with care</h2>
         </div>
+        <p class="pb-lead" style="max-width:420px">One trusted team for the upkeep, cleaning and improvement of your home or rental property — so you don't have to juggle several trades.</p>
       </div>
-      <div class="hero-text-slide" data-slide="1">
-        <span class="hero-badge">Cleaning Services</span>
-        <h1>Thorough Cleaning For Homes &amp; Properties</h1>
-        <p class="lead">A clean, well-kept property makes all the difference — we offer thorough cleaning services for homes and properties across our service area.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Get a Quote</a>
-          <a class="btn btn-secondary" href="contact.html">Contact Us</a>
-        </div>
-      </div>
-      <div class="hero-text-slide" data-slide="2">
-        <span class="hero-badge">Wardrobe Repair &amp; Assembly</span>
-        <h1>Wardrobes Fixed, Fitted and Finished Properly</h1>
-        <p class="lead">From flat-pack assembly to fixing doors, hinges and runners, we get your wardrobes and fitted storage working — and looking — the way they should.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Get a Quote</a>
-          <a class="btn btn-secondary" href="contact.html">Contact Us</a>
-        </div>
-      </div>
-      <div class="hero-text-slide" data-slide="3">
-        <span class="hero-badge">Painting</span>
-        <h1>Careful, Tidy Painting You Can Trust</h1>
-        <p class="lead">Fresh, even coverage for walls, ceilings and woodwork, inside or out, carried out with attention to detail and respect for your home.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="contact.html">Get a Quote</a>
-          <a class="btn btn-secondary" href="contact.html">Contact Us</a>
-        </div>
+      <div class="pb-cards">
+        <article class="pb-card">
+          <div class="pb-card-media"><picture><source srcset="images/projects/garage-after-640.webp 640w, images/projects/garage-after-1280.webp 1280w" sizes="(min-width: 1000px) 380px, 100vw" type="image/webp"><img class="pb-img" src="images/projects/garage-after-640.jpg" alt="Garage door repainted grey with a white frame by Brilliant Beacon Services" width="640" height="480" loading="lazy"></picture></div>
+          <div class="pb-card-body"><h3>Home Maintenance</h3><p>Repairs and routine upkeep that keep your property safe, sound and in good working order.</p><a class="pb-link" href="services.html#home-maintenance">Learn more<span class="visually-hidden"> about home maintenance</span> →</a></div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-card-media"><picture><source srcset="images/stock/bb-cleaning-640.webp 640w, images/stock/bb-cleaning-1280.webp 1280w" sizes="(min-width: 1000px) 380px, 100vw" type="image/webp"><img class="pb-img" src="images/stock/bb-cleaning-640.jpg" alt="Gloved hand wiping a white bathroom surface clean" width="640" height="427" loading="lazy"></picture></div>
+          <div class="pb-card-body"><h3>Cleaning Services</h3><p>Thorough, careful cleaning for homes and properties, leaving every room fresh and well kept.</p><a class="pb-link" href="services.html#cleaning">Learn more<span class="visually-hidden"> about cleaning services</span> →</a></div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-card-media"><picture><source srcset="images/projects/hallway-after-640.webp 480w, images/projects/hallway-after-1280.webp 960w" sizes="(min-width: 1000px) 380px, 100vw" type="image/webp"><img class="pb-img" src="images/projects/hallway-after-640.jpg" alt="Communal hallway freshly repainted by Brilliant Beacon Services" width="480" height="640" loading="lazy"></picture></div>
+          <div class="pb-card-body"><h3>Painting &amp; Decorating</h3><p>Clean lines and even finishes for walls, ceilings, woodwork and exteriors, with your home protected throughout.</p><a class="pb-link" href="services.html#painting">Learn more<span class="visually-hidden"> about painting and decorating</span> →</a></div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-card-media"><picture><source srcset="images/stock/bb-wardrobe-finished-640.webp 640w, images/stock/bb-wardrobe-finished-1280.webp 1280w" sizes="(min-width: 1000px) 380px, 100vw" type="image/webp"><img class="pb-img" src="images/stock/bb-wardrobe-finished-640.jpg" alt="Built-in white wardrobe in a bright bedroom" width="640" height="427" loading="lazy"></picture></div>
+          <div class="pb-card-body"><h3>Wardrobe Repair &amp; Assembly</h3><p>Flat-pack assembly, fitted storage and repairs to doors, hinges and runners, finished properly.</p><a class="pb-link" href="services.html#wardrobe-repair-assembly">Learn more<span class="visually-hidden"> about wardrobe repair and assembly</span> →</a></div>
+        </article>
+        <article class="pb-card">
+          <div class="pb-card-media"><picture><source srcset="images/projects/staircase-led-640.webp 480w, images/projects/staircase-led-1280.webp 960w" sizes="(min-width: 1000px) 380px, 100vw" type="image/webp"><img class="pb-img" src="images/projects/staircase-led-640.jpg" alt="Staircase refitted with wood-effect treads and LED step lights by Brilliant Beacon Services" width="480" height="640" loading="lazy"></picture></div>
+          <div class="pb-card-body"><h3>Home Improvements</h3><p>Thoughtful upgrades, from staircase refits to finishing touches, that add comfort and value.</p><a class="pb-link" href="services.html">Learn more<span class="visually-hidden"> about home improvements</span> →</a></div>
+        </article>
+        <article class="pb-card pb-card-cta">
+          <span class="pb-eyebrow pb-light">Not sure where to start?</span>
+          <h3>Tell us about the job and we'll advise</h3>
+          <p>Describe the work, add a few photos, and we'll come back with honest advice and a clear quote.</p>
+          <a class="pb-btn pb-btn-gold" href="#quote">Request a Free Quote</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">What we do</span>
-        <h2>Our Services</h2>
-        <p>A clear overview of the services Brilliant Beacon Services provides. Visit the Services page for full details on each.</p>
+  <!-- WHO WE WORK WITH -->
+  <section class="pb-section pb-audience" aria-labelledby="audience-title">
+    <div class="pb-wrap">
+      <div class="pb-section-head">
+        <div>
+          <span class="pb-eyebrow">Who We Work With</span>
+          <h2 class="pb-h2" id="audience-title">Property care for owners, landlords and the people who manage homes</h2>
+        </div>
       </div>
-
-      <div class="grid grid-5">
-        <article class="card">
-          <div class="card-media"><img src="images/services/home-maintenance-appliance-repair.jpg" alt="Technician using a multimeter to test wiring on an open appliance control panel as part of a home maintenance job."></div>
-          <div class="card-body">
-            <h3>Home Maintenance</h3>
-            <p>General upkeep and maintenance to keep your property in good working order.</p>
-            <div class="card-actions">
-              <a class="btn btn-secondary on-light btn-sm" href="services.html#home-maintenance">Learn More</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media"><img src="images/services/cleaning-hallway-mop.jpg" alt="Cleaner mopping a hallway floor, wearing gloves and a dust mask, with a bucket beside them."></div>
-          <div class="card-body">
-            <h3>Cleaning</h3>
-            <p>Thorough cleaning services for homes and properties across our service area.</p>
-            <div class="card-actions">
-              <a class="btn btn-secondary on-light btn-sm" href="services.html#cleaning">Learn More</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media"><img src="images/services/wardrobe-walkin-closet-shoes-drawers.jpg" alt="Fitted walk-in wardrobe with shoe shelving, hanging rails and drawer units."></div>
-          <div class="card-body">
-            <h3>Wardrobe Repair &amp; Assembly</h3>
-            <p>Careful repair and assembly of wardrobes and fitted storage, finished to a high standard.</p>
-            <div class="card-actions">
-              <a class="btn btn-secondary on-light btn-sm" href="services.html#wardrobe-repair-assembly">Learn More</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media"><img src="images/services/painting-wall-roller.jpg" alt="Decorator using a roller to apply paint to an interior wall."></div>
-          <div class="card-body">
-            <h3>Painting</h3>
-            <p>Fresh, even paintwork for walls, ceilings and woodwork, inside or out.</p>
-            <div class="card-actions">
-              <a class="btn btn-secondary on-light btn-sm" href="services.html#painting">Learn More</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card">
-          <div class="card-media"><img src="images/services/decoration-blue-accent-wall-room.jpg" alt="Freshly decorated room with a textured blue feature wall, white wainscoting and wood flooring."></div>
-          <div class="card-body">
-            <h3>Decoration</h3>
-            <p>Wallpapering, feature walls, decorative painting and ceiling and bathroom finishing touches.</p>
-            <div class="card-actions">
-              <a class="btn btn-secondary on-light btn-sm" href="services.html#decoration">Learn More</a>
-            </div>
-          </div>
-        </article>
+      <div class="pb-audience-grid">
+        <div><h3>Homeowners</h3><p>Repairs, cleaning and improvements, arranged around your schedule.</p></div>
+        <div><h3>Landlords</h3><p>Cleaning, redecoration and repairs between tenancies.</p></div>
+        <div><h3>Property managers</h3><p>Communal areas, hallways and planned upkeep across your buildings.</p></div>
+        <div><h3>Estate agents</h3><p>Touch-ups and cleaning that help properties present well before a sale or let.</p></div>
       </div>
     </div>
   </section>
 
   <!-- WHY CHOOSE US -->
-  <section class="section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Why Brilliant Beacon Services</span>
-        <h2>Why Choose Us</h2>
+  <section class="pb-section pb-why pb-on-dark" aria-labelledby="why-title">
+    <div class="pb-wrap pb-why-inner">
+      <div class="pb-why-head">
+        <span class="pb-eyebrow">Why Choose Us</span>
+        <h2 class="pb-h2" id="why-title">Quality work. Professional care. Peace of mind.</h2>
+        <div class="pb-rule"></div>
       </div>
-      <ul class="feature-list grid grid-2">
-        <li class="feature-item">
-          <span class="feature-icon" aria-hidden="true">✓</span>
-          <div>
-            <h3>Attention to Detail</h3>
-            <p>We take care with every job, however large or small.</p>
-          </div>
-        </li>
-        <li class="feature-item">
-          <span class="feature-icon" aria-hidden="true">✓</span>
-          <div>
-            <h3>Clear Communication</h3>
-            <p>We keep you informed from your first enquiry through to completed work.</p>
-          </div>
-        </li>
-        <li class="feature-item">
-          <span class="feature-icon" aria-hidden="true">✓</span>
-          <div>
-            <h3>Tidy, Respectful Work</h3>
-            <p>We treat your property with care and leave it clean and tidy on completion.</p>
-          </div>
-        </li>
-        <li class="feature-item">
-          <span class="feature-icon" aria-hidden="true">✓</span>
-          <div>
-            <h3>Registered UK Company</h3>
-            <p>Brilliant Beacon Services Ltd is officially registered with Companies House (company number 17156886).</p>
-          </div>
-        </li>
-        <li class="feature-item">
-          <span class="feature-icon" aria-hidden="true">✓</span>
-          <div>
-            <h3>Locally Based in London</h3>
-            <p>Our office is based at 128 City Road, London — and we serve customers UK-wide.</p>
-          </div>
-        </li>
+      <ul class="pb-why-list">
+        <li><span class="pb-num" aria-hidden="true">01</span><h3>Attention to detail</h3><p>We take care over every job, large or small, and finish it properly.</p></li>
+        <li><span class="pb-num" aria-hidden="true">02</span><h3>Clear communication</h3><p>You know what's happening from first enquiry to completed work.</p></li>
+        <li><span class="pb-num" aria-hidden="true">03</span><h3>Respect for your property</h3><p>Floors and furniture protected, and the space left clean and tidy.</p></li>
+        <li><span class="pb-num" aria-hidden="true">04</span><h3>Professional service</h3><p>A registered company with a London office and clear terms.</p></li>
+        <li><span class="pb-num" aria-hidden="true">05</span><h3>A reliable quotation process</h3><p>Free, written quotes based on what you actually need.</p></li>
       </ul>
+    </div>
+  </section>
+
+  <!-- RECENT PROJECTS: genuine Brilliant Beacon photographs only -->
+  <section class="pb-section" id="projects" aria-labelledby="projects-title">
+    <div class="pb-wrap">
+      <div class="pb-section-head">
+        <div>
+          <span class="pb-eyebrow">Recent Projects</span>
+          <h2 class="pb-h2" id="projects-title">Real work, photographed on the job</h2>
+        </div>
+        <div class="pb-filters" role="group" aria-label="Filter projects">
+          <button class="pb-filter" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="pb-filter" type="button" data-filter="painting" aria-pressed="false">Painting &amp; Decorating</button>
+          <button class="pb-filter" type="button" data-filter="maintenance" aria-pressed="false">Maintenance</button>
+          <button class="pb-filter" type="button" data-filter="improvements" aria-pressed="false">Improvements</button>
+        </div>
+      </div>
+      <div class="pb-ba-grid">
+        <article class="pb-project" data-category="painting">
+          <div class="pb-ba">
+            <div><picture><source srcset="images/projects/hallway-before-640.webp" type="image/webp"><img class="pb-img" src="images/projects/hallway-before-640.jpg" alt="Communal hallway before: walls prepared and floor protected" width="480" height="640" loading="lazy"></picture><span class="pb-tag">BEFORE</span></div>
+            <div><picture><source srcset="images/projects/hallway-after-640.webp" type="image/webp"><img class="pb-img" src="images/projects/hallway-after-640.jpg" alt="Communal hallway after: fresh paint and new carpet" width="480" height="640" loading="lazy"></picture><span class="pb-tag pb-tag-after">AFTER</span></div>
+          </div>
+          <div class="pb-project-body"><span class="pb-eyebrow">Painting &amp; Decorating</span><h3>Communal hallway redecoration</h3><p>Walls and woodwork prepared and repainted, with floors protected throughout.</p></div>
+        </article>
+        <article class="pb-project" data-category="maintenance">
+          <div class="pb-ba">
+            <div><picture><source srcset="images/projects/garage-before-640.webp" type="image/webp"><img class="pb-img" src="images/projects/garage-before-640.jpg" alt="Garage door before: weathered and stained" width="480" height="640" loading="lazy"></picture><span class="pb-tag">BEFORE</span></div>
+            <div><picture><source srcset="images/projects/garage-after-640.webp" type="image/webp"><img class="pb-img" src="images/projects/garage-after-640.jpg" alt="Garage door after: repainted grey with a white frame" width="640" height="480" loading="lazy"></picture><span class="pb-tag pb-tag-after">AFTER</span></div>
+          </div>
+          <div class="pb-project-body"><span class="pb-eyebrow">Maintenance</span><h3>Garage door restoration</h3><p>Old finish removed, surfaces prepared and the door and frame repainted.</p></div>
+        </article>
+      </div>
+      <div class="pb-project-grid">
+        <article class="pb-project" data-category="improvements"><div class="pb-project-img"><picture><source srcset="images/projects/staircase-led-640.webp" type="image/webp"><img class="pb-img" src="images/projects/staircase-led-640.jpg" alt="Staircase refit with LED step lighting" width="480" height="640" loading="lazy"></picture></div><div class="pb-project-body"><span class="pb-eyebrow">Improvements</span><h3>Staircase refit with LED step lights</h3></div></article>
+        <article class="pb-project" data-category="painting"><div class="pb-project-img"><picture><source srcset="images/projects/staircase-hallway-640.webp" type="image/webp"><img class="pb-img" src="images/projects/staircase-hallway-640.jpg" alt="Staircase and hallway freshly painted" width="482" height="640" loading="lazy"></picture></div><div class="pb-project-body"><span class="pb-eyebrow">Painting &amp; Decorating</span><h3>Hallway and staircase repaint</h3></div></article>
+        <article class="pb-project" data-category="improvements"><div class="pb-project-img"><picture><source srcset="images/projects/staircase-interior-640.webp" type="image/webp"><img class="pb-img" src="images/projects/staircase-interior-640.jpg" alt="Interior staircase with a new wooden handrail" width="640" height="480" loading="lazy"></picture></div><div class="pb-project-body"><span class="pb-eyebrow">Improvements</span><h3>Staircase and handrail finishing</h3></div></article>
+        <article class="pb-project" data-category="painting"><div class="pb-project-img"><picture><source srcset="images/projects/front-door-640.webp" type="image/webp"><img class="pb-img" src="images/projects/front-door-640.jpg" alt="Painted brickwork and navy front door on a British home" width="640" height="480" loading="lazy"></picture></div><div class="pb-project-body"><span class="pb-eyebrow">Painting &amp; Decorating</span><h3>Exterior brickwork &amp; front door repaint</h3></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS: genuine reviews only — none published yet -->
+  <section class="pb-section pb-reviews" aria-labelledby="reviews-title">
+    <div class="pb-wrap pb-reviews-inner">
+      <div>
+        <span class="pb-eyebrow">Customer Reviews</span>
+        <h2 class="pb-h2" id="reviews-title">Hear it from our customers</h2>
+        <p class="pb-lead">We publish genuine reviews only, from verified customers and with their permission. Recently had work done with us? We'd be grateful for your feedback.</p>
+      </div>
+      <div class="pb-review-box">
+        <p>Customer reviews will appear here as they are published.</p>
+        <a class="pb-btn pb-btn-outline" href="mailto:info@brilliantbeaconservices.co.uk?subject=Feedback%20for%20Brilliant%20Beacon%20Services">Share your feedback</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="pb-section" id="about" aria-labelledby="about-title">
+    <div class="pb-wrap pb-about-inner">
+      <div class="pb-about-media"><picture><source srcset="images/stock/bb-period-doorway-640.webp 640w, images/stock/bb-period-doorway-1280.webp 1280w" sizes="(min-width: 900px) 540px, 100vw" type="image/webp"><img class="pb-img" src="images/stock/bb-period-doorway-1280.jpg" alt="Period London townhouse doorway with black railings" width="1280" height="854" loading="lazy"></picture></div>
+      <div class="pb-about-copy">
+        <span class="pb-eyebrow">About Brilliant Beacon</span>
+        <h2 class="pb-h2" id="about-title">Professional property care you can rely on</h2>
+        <p class="pb-lead">Brilliant Beacon Services Ltd is a London-based property care company. We look after homes and rental properties with maintenance, cleaning, painting and decorating, wardrobe assembly and home improvements — all through one point of contact.</p>
+        <dl class="pb-facts">
+          <div><dt>Registered office</dt><dd>128 City Road, London EC1V 2NX</dd></div>
+          <div><dt>Company number</dt><dd>17156886 (England &amp; Wales)</dd></div>
+        </dl>
+        <a class="pb-link" href="about.html" style="align-self:flex-start">More about us →</a>
+      </div>
     </div>
   </section>
 
   <!-- HOW IT WORKS -->
-  <section>
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Getting Started</span>
-        <h2>How It Works</h2>
+  <section class="pb-section pb-steps-sec" aria-labelledby="steps-title">
+    <div class="pb-wrap">
+      <div class="pb-section-head pb-center">
+        <div>
+          <span class="pb-eyebrow">How It Works</span>
+          <h2 class="pb-h2" id="steps-title">Simple from first call to finished job</h2>
+        </div>
       </div>
-      <ol class="steps">
-        <li class="step"><h3>Contact Us</h3><p>Get in touch by phone, email or our contact form.</p></li>
-        <li class="step"><h3>Discuss Your Requirements</h3><p>We talk through what you need and answer any questions.</p></li>
-        <li class="step"><h3>Receive a Quote</h3><p>We provide a quote based on your requirements.</p></li>
-        <li class="step"><h3>Work Is Completed</h3><p>Our team completes the work to a high standard.</p></li>
+      <ol class="pb-steps">
+        <li><span class="pb-num" aria-hidden="true">1</span><h3>Contact us</h3><p>Call, email or send the quote form, with photos if you have them.</p></li>
+        <li><span class="pb-num" aria-hidden="true">2</span><h3>Discuss your requirements</h3><p>We talk through the job and answer your questions.</p></li>
+        <li><span class="pb-num" aria-hidden="true">3</span><h3>Receive your quote</h3><p>A clear, written quote, free and with no obligation.</p></li>
+        <li><span class="pb-num" aria-hidden="true">4</span><h3>Work completed</h3><p>At a time that suits you, finished tidily and to a high standard.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- GALLERY -->
-  <section class="section-alt" id="gallery">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Recent Work</span>
-        <h2>Gallery</h2>
-        <p>A selection of real photographs from completed jobs.</p>
+  <!-- SERVICE AREAS -->
+  <section class="pb-section" id="areas" aria-labelledby="areas-title">
+    <div class="pb-wrap pb-areas-inner">
+      <div class="pb-areas-copy">
+        <div class="pb-areas-media"><picture><source srcset="images/stock/bb-hero-georgian-terrace-640.webp 640w, images/stock/bb-hero-georgian-terrace-1280.webp 1280w" sizes="(min-width: 900px) 560px, 100vw" type="image/webp"><img class="pb-img" src="images/stock/bb-hero-georgian-terrace-1280.jpg" alt="Georgian terraced houses on a London street" width="1280" height="853" loading="lazy"></picture></div>
+        <span class="pb-eyebrow">Service Areas</span>
+        <h2 class="pb-h2" id="areas-title">Proudly based in London</h2>
+        <p class="pb-lead">Our office is at 128 City Road, London EC1V. We look after properties across London and take on work throughout the UK — tell us your postcode and we'll confirm availability.</p>
       </div>
-
-      <div class="gallery-grid" id="gallery-grid">
-        <button class="gallery-item" data-full="images/services/home-maintenance-bathroom-cabinet.jpg" data-caption="Built-in bathroom cabinetry.">
-          <img src="images/services/home-maintenance-bathroom-cabinet.jpg" alt="Built-in bathroom storage cabinet around a toilet." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/before-after/hallway-after.jpg" data-caption="Communal hallway, freshly painted.">
-          <img src="images/before-after/hallway-after.jpg" alt="Communal hallway freshly painted white and grey." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/gallery/painted-front-door-brickwork.jpg" data-caption="Painted exterior brickwork and front door.">
-          <img src="images/gallery/painted-front-door-brickwork.jpg" alt="Painted grey brickwork and blue front door on a UK home." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/gallery/staircase-interior.jpg" data-caption="Interior staircase.">
-          <img src="images/gallery/staircase-interior.jpg" alt="Interior staircase with wooden handrail and plantation shutters." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/gallery/gallery-staircase-led-lighting.jpg" data-caption="Staircase refit with LED step lighting.">
-          <img src="images/gallery/gallery-staircase-led-lighting.jpg" alt="Staircase fitted with new wood-effect treads, brass edging strips and LED step lights." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/gallery/gallery-brick-wall-construction.jpg" data-caption="New garden brick wall under construction.">
-          <img src="images/gallery/gallery-brick-wall-construction.jpg" alt="New brick garden wall being built, with the foundation trench still exposed alongside it." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/gallery/gallery-drainage-groundworks.jpg" data-caption="Drainage and paving groundworks.">
-          <img src="images/gallery/gallery-drainage-groundworks.jpg" alt="Drainage channel and paving slabs being prepared alongside a brick wall." loading="lazy">
-        </button>
-        <button class="gallery-item" data-full="images/gallery/gallery-staircase-hallway.jpg" data-caption="Freshly painted staircase and hallway.">
-          <img src="images/gallery/gallery-staircase-hallway.jpg" alt="Staircase and hallway with freshly painted white woodwork and walls." loading="lazy">
-        </button>
+      <div class="pb-areas-card pb-on-dark">
+        <span class="pb-eyebrow">Check your area</span>
+        <h3 style="color:#fff;font-size:1.75rem;margin:0">London and across the UK</h3>
+        <p>Add your property postcode to the quote form below and we'll let you know when we can visit.</p>
+        <a class="pb-btn pb-btn-gold" href="#quote" style="align-self:flex-start">Request a Free Quote</a>
       </div>
     </div>
   </section>
 
-  <!-- FOLLOW US -->
-  <section id="follow-us">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Stay Connected</span>
-        <h2>Follow Us <span class="coming-soon-badge">Coming Soon</span></h2>
-        <p>We're setting up our official social media accounts. Once they're confirmed, you'll be able to follow Brilliant Beacon Services here.</p>
+  <!-- QUOTE -->
+  <section class="pb-section pb-quote pb-on-dark" id="quote" aria-labelledby="quote-title">
+    <div class="pb-wrap pb-quote-inner">
+      <div class="pb-quote-copy">
+        <span class="pb-eyebrow">Free Quotation</span>
+        <h2 class="pb-h2" id="quote-title">Ready to improve your property?</h2>
+        <p class="pb-lead">Tell us what you need and we'll reply with a clear, no-obligation quote.</p>
+        <div class="pb-quote-contact">
+          <a class="pb-big" href="tel:+447448139783">+44 7448 139783</a>
+          <a href="mailto:info@brilliantbeaconservices.co.uk">info@brilliantbeaconservices.co.uk</a>
+          <span>Monday – Saturday, 7am – 9pm</span>
+        </div>
       </div>
-      <ul class="social-links-pending social-links-center" aria-label="Social media accounts, coming soon">
-        <li><span class="social-icon-section" aria-hidden="true">f</span><span class="visually-hidden">Facebook — coming soon</span></li>
-        <li><span class="social-icon-section" aria-hidden="true">IG</span><span class="visually-hidden">Instagram — coming soon</span></li>
-        <li><span class="social-icon-section" aria-hidden="true">in</span><span class="visually-hidden">LinkedIn — coming soon</span></li>
-        <li><span class="social-icon-section" aria-hidden="true">X</span><span class="visually-hidden">X (Twitter) — coming soon</span></li>
-      </ul>
-      <p class="social-links-note social-links-note-center">No official accounts are shown until Brilliant Beacon Services confirms them.</p>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="section-dark cta-band">
-    <div class="container">
-      <h2>Need help with your property?</h2>
-      <p>Get in touch with Brilliant Beacon Services today and tell us what you need.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="contact.html">Get a Quote</a>
-        <a class="btn btn-secondary" href="mailto:info@brilliantbeaconservices.co.uk">Email Us</a>
-      </div>
+      <form class="pb-form" id="contact-form" novalidate>
+        <div class="pb-honeypot" aria-hidden="true">
+          <label for="company-website">Leave this field empty</label>
+          <input type="text" id="company-website" name="company-website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-field" id="field-name">
+          <label for="name">Full name <span aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-required="true">
+          <p class="error-message">Please enter your name.</p>
+        </div>
+        <div class="form-field" id="field-email">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
+          <p class="error-message">Please enter a valid email address.</p>
+        </div>
+        <div class="form-field">
+          <label for="telephone">Telephone</label>
+          <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+        </div>
+        <div class="form-field" id="field-postcode">
+          <label for="postcode">Property postcode <span aria-hidden="true">*</span></label>
+          <input type="text" id="postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="10" required aria-required="true">
+          <p class="error-message">Please enter the property postcode.</p>
+        </div>
+        <div class="form-field" id="field-service">
+          <label for="service">Service required <span aria-hidden="true">*</span></label>
+          <select id="service" name="service" required aria-required="true">
+            <option value="">Please select…</option>
+            <option value="Home Maintenance">Home Maintenance</option>
+            <option value="Cleaning Services">Cleaning Services</option>
+            <option value="Painting &amp; Decorating">Painting &amp; Decorating</option>
+            <option value="Wardrobe Repair &amp; Assembly">Wardrobe Repair &amp; Assembly</option>
+            <option value="Home Improvements">Home Improvements</option>
+            <option value="Multiple Services">Several services</option>
+            <option value="Other / Not Sure">Other / not sure</option>
+          </select>
+          <p class="error-message">Please choose a service.</p>
+        </div>
+        <div class="form-field">
+          <label for="customer-type">I am a…</label>
+          <select id="customer-type" name="customerType">
+            <option value="">Prefer not to say</option>
+            <option value="Homeowner">Homeowner</option>
+            <option value="Landlord">Landlord</option>
+            <option value="Property manager">Property manager</option>
+            <option value="Estate agent">Estate agent</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-field pb-full">
+          <label for="preferred-contact">Preferred contact method</label>
+          <select id="preferred-contact" name="preferredContact">
+            <option value="">No preference</option>
+            <option value="Email">Email</option>
+            <option value="Phone">Phone</option>
+          </select>
+        </div>
+        <div class="form-field pb-full" id="field-message">
+          <label for="message">Describe the work <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+          <p class="error-message">Please describe the work you need.</p>
+        </div>
+        <div class="form-field pb-full" id="field-photos">
+          <label for="photos">Photos (optional, up to 5)</label>
+          <input type="file" id="photos" name="photos" accept="image/*" multiple>
+          <span class="hint">Photos help us quote accurately. They're resized on your device and sent to us by email only.</span>
+          <ul class="pb-photo-list" id="photo-list" aria-live="polite"></ul>
+          <p class="error-message" id="photos-error">Please choose up to 5 photos.</p>
+        </div>
+        <p class="pb-privacy">We use your details only to respond to your enquiry and prepare your quote. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        <button type="submit" class="pb-btn pb-btn-navy" id="contact-submit">Request Your Free Quote</button>
+      </form>
     </div>
   </section>
 
 </main>
 
-<footer class="site-footer" id="footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-          <span>Brilliant Beacon Services</span>
-        </div>
-        <p>Home maintenance, cleaning, painting, decoration and wardrobe repairs for properties across the UK — proudly based in London.</p>
+<footer class="pb-footer" id="footer">
+  <div class="pb-wrap">
+    <div class="pb-footer-grid">
+      <div class="pb-footer-brand">
+        <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="115" height="56" loading="lazy"></picture>
+        <p>Property maintenance, cleaning, painting and decorating, wardrobe assembly and home improvements — proudly based in London, working across the UK.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2>Services</h2>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="services.html#home-maintenance">Home Maintenance</a></li>
+          <li><a href="services.html#cleaning">Cleaning Services</a></li>
+          <li><a href="services.html#painting">Painting &amp; Decorating</a></li>
+          <li><a href="services.html#wardrobe-repair-assembly">Wardrobe Repair &amp; Assembly</a></li>
+          <li><a href="services.html">Home Improvements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#projects">Our Projects</a></li>
+          <li><a href="index.html#areas">Service Areas</a></li>
           <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
           <li><a href="payment.html">Make a Payment</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Legal</h4>
+        <h2>Contact</h2>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="cookies.html">Cookie Policy</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><a href="payment-terms.html">Payment Terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li class="footer-contact-text">128 City Road, London, EC1V 2NX, United Kingdom</li><li><a href="tel:+447448139783" class="footer-contact-highlight">+44 7448 139783</a></li><li class="footer-contact-text">Mon–Sat: 7am–9pm</li>
-          <li><a href="mailto:info@brilliantbeaconservices.co.uk" class="footer-contact-highlight">info@<wbr>brilliantbeaconservices<wbr>.co.uk</a></li>
+          <li><a href="tel:+447448139783">+44 7448 139783</a></li>
+          <li><a href="mailto:info@brilliantbeaconservices.co.uk">info@<wbr>brilliantbeaconservices.co.uk</a></li>
+          <li>128 City Road, London, EC1V 2NX, United Kingdom</li>
+          <li>Monday – Saturday, 7am – 9pm</li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> Brilliant Beacon Services. All rights reserved.</span>
-      <span>Brilliant Beacon Services Ltd is registered in England &amp; Wales, company number 17156886.</span>
+    <div class="pb-footer-bottom">
+      <span>&copy; <span id="year"></span> Brilliant Beacon Services Ltd · Registered in England &amp; Wales, company number 17156886</span>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="payment-terms.html">Payment Terms</a></li>
+      </ul>
     </div>
   </div>
 </footer>
@@ -456,7 +510,7 @@
   </div>
   <div class="chat-quick-actions">
     <a class="btn btn-secondary on-light btn-sm" href="contact.html">Contact the Team</a>
-    <a class="btn btn-secondary on-light btn-sm" href="contact.html">Request a Quote</a>
+    <a class="btn btn-secondary on-light btn-sm" href="#quote">Request a Quote</a>
   </div>
   <form class="chat-input-row" id="chat-form">
     <label for="chat-input" class="visually-hidden">Type your message</label>
@@ -466,9 +520,9 @@
   <p class="chat-footer-note">Our assistant uses information about Brilliant Beacon Services only and can't guarantee prices or availability. For anything urgent, please use the Contact page.</p>
 </section>
 
-<script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/hero-slider.js" defer></script>
+<script src="js/contact.js?v=20261210" defer></script>
 <script src="js/chatbot.js" defer></script>
+<script src="js/premium.js?v=20261210" defer></script>
 </body>
 </html>

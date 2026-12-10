@@ -11,18 +11,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/images/logo/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b1e3c">
+<meta name="theme-color" content="#17283D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Brilliant Beacon">
 
-<!-- Fonts: Montserrat for headings/buttons, Lato for body text -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/premium.css?v=20261210">
 <!-- Plausible Analytics: cookie-free, no personal data collected, no consent banner required under UK PECR/GDPR. -->
 <script defer data-domain="brilliantbeaconservices.co.uk" src="https://plausible.io/js/script.js"></script>
 <!-- Cloudflare Web Analytics -->
@@ -31,32 +28,43 @@
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html">
-      <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-      <span class="visually-hidden">Brilliant Beacon Services</span>
+<div class="pb-utility">
+  <div class="pb-wrap">
+    <span class="pb-utility-hours">Monday – Saturday, 7am – 9pm · London-based, working across the UK</span>
+    <span class="pb-utility-links"><a href="tel:+447448139783">+44 7448 139783</a><a href="mailto:info@brilliantbeaconservices.co.uk">info@brilliantbeaconservices.co.uk</a><a href="payment.html">Make a Payment</a></span>
+  </div>
+</div>
+<header class="pb-header">
+  <div class="pb-wrap">
+    <a class="pb-brand" href="index.html" aria-label="Brilliant Beacon Services home">
+      <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="119" height="58"></picture>
     </a>
-    <a class="header-phone" href="tel:+447448139783" aria-label="Call Brilliant Beacon Services on +44 7448 139783"><span class="header-phone-icon" aria-hidden="true">📞</span><span class="header-phone-text">+44 7448 139783</span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
-      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-    </button>
-    <nav class="main-nav" id="main-nav" aria-label="Primary">
+    <button class="pb-nav-toggle" type="button" aria-expanded="false" aria-controls="pb-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="pb-nav" id="pb-nav" aria-label="Primary">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a class="pb-nav-link" href="index.html">Home</a></li>
+        <li><a class="pb-nav-link" href="about.html">About Us</a></li>
+        <li class="pb-has-sub">
+          <button class="pb-sub-toggle" type="button" aria-expanded="false" aria-controls="pb-sub-services">Services <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#B89B62" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <ul class="pb-sub" id="pb-sub-services">
+            <li><a href="services.html#home-maintenance">Home Maintenance</a></li>
+            <li><a href="services.html#cleaning">Cleaning Services</a></li>
+            <li><a href="services.html#painting">Painting &amp; Decorating</a></li>
+            <li><a href="services.html#wardrobe-repair-assembly">Wardrobe Repair &amp; Assembly</a></li>
+            <li><a href="services.html">Home Improvements</a></li>
+            <li><a href="services.html">All services</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-nav-link" href="index.html#projects">Our Projects</a></li>
+        <li><a class="pb-nav-link" href="index.html#areas">Service Areas</a></li>
+        <li><a class="pb-nav-link" href="contact.html">Contact</a></li>
       </ul>
-      <div class="nav-cta">
-        <a class="btn btn-secondary on-light btn-sm" href="payment.html">Make a Payment</a>
-        <a class="btn btn-primary btn-sm" href="contact.html">Get a Quote</a>
-      </div>
+      <a class="pb-btn pb-btn-gold" href="contact.html">Request a Quote</a>
+      <a class="pb-nav-phone" href="tel:+447448139783">Call +44 7448 139783</a>
     </nav>
   </div>
-  <div class="nav-backdrop"></div>
 </header>
+<div class="pb-nav-backdrop"></div>
 <main id="main">
   <header class="page-header"><div class="container"><h1>Privacy Policy</h1></div></header>
   <section>
@@ -285,18 +293,56 @@
     </div>
   </section>
 </main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div><div class="footer-brand"><img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo"><span>Brilliant Beacon Services</span></div></div>
-      <div><h4>Site</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-      <div><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="payment-terms.html">Payment Terms</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li class="footer-contact-text">128 City Road, London, EC1V 2NX, United Kingdom</li><li><a href="tel:+447448139783" class="footer-contact-highlight">+44 7448 139783</a></li><li class="footer-contact-text">Mon–Sat: 7am–9pm</li><li><a href="mailto:info@brilliantbeaconservices.co.uk" class="footer-contact-highlight">info@<wbr>brilliantbeaconservices<wbr>.co.uk</a></li></ul></div>
+<footer class="pb-footer" id="footer">
+  <div class="pb-wrap">
+    <div class="pb-footer-grid">
+      <div class="pb-footer-brand">
+        <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="115" height="56" loading="lazy"></picture>
+        <p>Property maintenance, cleaning, painting and decorating, wardrobe assembly and home improvements — proudly based in London, working across the UK.</p>
+      </div>
+      <div>
+        <h2>Services</h2>
+        <ul>
+          <li><a href="services.html#home-maintenance">Home Maintenance</a></li>
+          <li><a href="services.html#cleaning">Cleaning Services</a></li>
+          <li><a href="services.html#painting">Painting &amp; Decorating</a></li>
+          <li><a href="services.html#wardrobe-repair-assembly">Wardrobe Repair &amp; Assembly</a></li>
+          <li><a href="services.html">Home Improvements</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#projects">Our Projects</a></li>
+          <li><a href="index.html#areas">Service Areas</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="payment.html">Make a Payment</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="tel:+447448139783">+44 7448 139783</a></li>
+          <li><a href="mailto:info@brilliantbeaconservices.co.uk">info@<wbr>brilliantbeaconservices.co.uk</a></li>
+          <li>128 City Road, London, EC1V 2NX, United Kingdom</li>
+          <li>Monday – Saturday, 7am – 9pm</li>
+        </ul>
+      </div>
     </div>
-    <div class="footer-bottom"><span>&copy; <span id="year"></span> Brilliant Beacon Services. All rights reserved.</span></div>
+    <div class="pb-footer-bottom">
+      <span>&copy; <span id="year"></span> Brilliant Beacon Services Ltd · Registered in England &amp; Wales, company number 17156886</span>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="payment-terms.html">Payment Terms</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
-<script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
+<script src="js/premium.js?v=20261210" defer></script>
 </body>
 </html>
