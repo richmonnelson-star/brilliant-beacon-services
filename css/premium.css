@@ -358,3 +358,10 @@ main h3 { letter-spacing: -0.015em; }
 /* About page: show the logo at the top of the team photo */
 img[src*="images/team/"] { object-position: center 6%; }
 .hero-media:has(img[src*="images/team/"]) { aspect-ratio: 4 / 5; max-width: 460px; justify-self: center; width: 100%; }
+
+/* Six services: the "Not sure where to start?" card becomes a full-width band */
+.pb-cards .pb-card-cta { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 40px; padding: 36px 40px; }
+.pb-cards .pb-card-cta > * { margin: 0; }
+.pb-cards .pb-card-cta h3 { flex: 1 1 280px; }
+.pb-cards .pb-card-cta p { flex: 2 1 360px; }
+.pb-cards .pb-card-cta .pb-eyebrow { flex-basis: 100%; }

@@ -53,6 +53,7 @@ const ALLOWED_SERVICES = [
   "Wardrobe Repair & Assembly",
   "Painting",
   "Decoration",
+  "Outdoor & Garden Maintenance",
   "Multiple Services",
   "Other / Not Sure"
 ];
