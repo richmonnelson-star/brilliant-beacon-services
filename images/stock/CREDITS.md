@@ -41,3 +41,9 @@ hero videos as muted H.264 MP4 at 1920 and 1280 wide with poster frames.
 | media/video-cleaning-1280.mp4 (+ poster) | Cleaning video (services page) | Michelangelo Buonarroti (Pexels username) | https://www.pexels.com/video/a-person-disinfecting-the-carpet-4201916/ |
 
 All under the Pexels License (https://www.pexels.com/license/). Illustrative only — never presented as Brilliant Beacon projects.
+
+## Owner-supplied illustration (10 December 2026)
+
+| File | Use | Source |
+|---|---|---|
+| bb-painting-roller-house-*.jpg/.webp | Homepage Painting card | Supplied by the owner (AI-generated image; carried a Google Gemini mark). Illustrative only — not a Brilliant Beacon project. |
