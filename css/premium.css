@@ -324,3 +324,13 @@ h1, h2, h3, h4 { font-family: var(--pb-serif); font-weight: 600; letter-spacing:
 .payment-method-card[hidden] { display: none !important; }
 .payment-methods { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
 .info-box[hidden] { display: none !important; }
+
+/* Hero: phones get the Georgian terrace photo instead of the video (saves data) */
+.pb-hero-mobile { display: none; }
+.pb-hero-mobile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 700px) {
+  .pb-hero-video, .pb-video-toggle { display: none !important; }
+  .pb-hero-mobile { display: block; }
+}
+/* Ambient section video (Service Areas) */
+.pb-areas-media video { width: 100%; height: 100%; object-fit: cover; display: block; }

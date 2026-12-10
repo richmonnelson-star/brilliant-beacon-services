@@ -72,8 +72,9 @@
   if (video) {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var saveData = navigator.connection && navigator.connection.saveData;
+    var phone = window.matchMedia && window.matchMedia("(max-width: 700px)").matches;
 
-    if (reduce || saveData) {
+    if (reduce || saveData || phone) {
       // Keep the poster image only; never download the video.
       video.removeAttribute("autoplay");
       if (vToggle) vToggle.hidden = true;
@@ -98,6 +99,28 @@
           vToggle.setAttribute("aria-label", "Play background video");
         }
       });
+    }
+  }
+
+  /* ---------- Ambient section videos: load and play only when on screen ---------- */
+  var ambient = document.querySelectorAll(".pb-ambient-video");
+  if (ambient.length) {
+    var calm = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+               (navigator.connection && navigator.connection.saveData);
+    if (!calm && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target;
+          if (en.isIntersecting) {
+            v.muted = true;
+            var pr = v.play();
+            if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            v.pause();
+          }
+        });
+      }, { threshold: 0.25 });
+      ambient.forEach(function (v) { io.observe(v); });
     }
   }
 

@@ -28,3 +28,16 @@ Brilliant Beacon Services projects. The project portfolio uses only genuine job 
 web/ holds optimised copies: each photo as JPEG + WebP at 640, 1280 and 1920 px wide;
 hero videos as muted H.264 MP4 at 1920 and 1280 wide with poster frames.
 (The .webm files came out larger than the MP4s, so the site will use MP4 only.)
+
+## Added 10 December 2026 (second selection, owner approved)
+
+| File | Use | Creator | Source page |
+|---|---|---|---|
+| bb-painting-decorator-*.jpg/.webp | Painting & Decorating (services page) | Anete Lusina | https://www.pexels.com/photo/painter-with-brush-leaning-on-stepladder-4792500/ |
+| bb-furniture-assembly-*.jpg/.webp | Furniture assembly | MART PRODUCTION | https://www.pexels.com/photo/a-man-in-a-white-shirt-building-a-crib-7491337/ |
+| bb-premium-interior-*.jpg/.webp | Premium residential interior (About) | Stephen Leonardi | https://www.pexels.com/photo/a-living-room-with-a-fireplace-and-a-mirror-18559638/ |
+| media/video-exterior-country-house-1280.mp4 (+ poster) | Luxury home exterior video (Service Areas) | David (Pexels) | https://www.pexels.com/video/elegant-aerial-view-of-historic-country-mansion-30090228/ |
+| media/video-maintenance-1280.mp4 (+ poster) | Property maintenance video (services page) | Tima Miroshnichenko | https://www.pexels.com/video/construction-worker-inside-unfinished-room-6474358/ |
+| media/video-cleaning-1280.mp4 (+ poster) | Cleaning video (services page) | Michelangelo Buonarroti (Pexels username) | https://www.pexels.com/video/a-person-disinfecting-the-carpet-4201916/ |
+
+All under the Pexels License (https://www.pexels.com/license/). Illustrative only — never presented as Brilliant Beacon projects.
