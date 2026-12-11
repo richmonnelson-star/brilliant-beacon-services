@@ -475,3 +475,7 @@ img[src*="images/team/"] { object-position: center 6%; }
 
 /* Anything marked hidden in HTML must stay hidden, whatever display a class sets */
 [hidden] { display: none !important; }
+
+/* ICO link in trust strip + footer */
+.pb-trust span a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.pb-trust span a:hover { color: var(--pb-gold-text); }
