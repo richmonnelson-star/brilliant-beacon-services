@@ -47,4 +47,4 @@ All under the Pexels License (https://www.pexels.com/license/). Illustrative onl
 | File | Use | Source |
 |---|---|---|
 | bb-painting-roller-house-*.jpg/.webp | Homepage Painting card | Supplied by the owner (AI-generated image; carried a Google Gemini mark). Illustrative only — not a Brilliant Beacon project. |
-| bb-maintenance-sink-*.jpg/.webp | Homepage Home Maintenance card | Supplied by the owner (10 Dec 2026). Appears to be a commercial stock photo; SOURCE AND LICENCE NOT YET CONFIRMED — confirm the right to use it before this goes live. Illustrative only. |
+| bb-maintenance-drill-640/1280.jpg/.webp | Home Maintenance (homepage card, services page, Home Maintenance page hero). Cropped to 4:3 | Tima Miroshnichenko | https://www.pexels.com/photo/man-wearing-safety-glasses-drilling-a-wood-6790929/ (downloaded 11 Dec 2026, Pexels License) |
