@@ -177,7 +177,7 @@
     });
     if (photosWrap) photosWrap.classList.toggle("has-photos", selectedFiles.length > 0);
     var dz = form.querySelector(".pb-dropzone strong");
-    if (dz) dz.textContent = selectedFiles.length ? "Add more photos (" + selectedFiles.length + " of " + MAX_PHOTOS + ")" : "Add photos of the job";
+    if (dz) dz.textContent = selectedFiles.length ? "Add more photos (" + selectedFiles.length + " of " + MAX_PHOTOS + ")" : "Add photos";
   }
   if (photosInput) {
     photosInput.addEventListener("change", function () {

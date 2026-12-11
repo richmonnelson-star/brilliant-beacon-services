@@ -43,7 +43,7 @@ def pills(name, items, default=None):
     return ''.join(out)
 
 
-def component(title='Let&#39;s Take Care of Your Property', lead="Tell us about the job and we'll reply with a clear, free quote. No obligation.", preselect=None):
+def component(title='Let&#39;s Take Care of Your Property', lead="Tell us what you need and we'll reply with a clear, free quote. No obligation.", preselect=None):
     return f'''  <section class="pb-section pb-quote pb-on-dark" id="quote" aria-labelledby="quote-title">
     <div class="pb-wrap pb-quote-inner">
       <div class="pb-quote-copy">
@@ -71,7 +71,7 @@ def component(title='Let&#39;s Take Care of Your Property', lead="Tell us about 
             <p class="pb-quote-card-sub">Takes about 2 minutes</p>
           </div>
           <ol class="pb-progress" aria-label="Form progress">
-            <li class="is-active" data-progress="1"><span class="pb-progress-num">1</span><span>The job</span></li>
+            <li class="is-active" data-progress="1"><span class="pb-progress-num">1</span><span>The work</span></li>
             <li data-progress="2"><span class="pb-progress-num">2</span><span>Your details</span></li>
           </ol>
         </div>
@@ -83,7 +83,7 @@ def component(title='Let&#39;s Take Care of Your Property', lead="Tell us about 
           </div>
 
           <fieldset class="pb-step" data-step="1">
-            <legend class="visually-hidden">Step 1 of 2: about the job</legend>
+            <legend class="visually-hidden">Step 1 of 2: about the work</legend>
             <div class="form-field pb-full" id="field-service">
               <span class="pb-label" id="service-label">What do you need help with? <span aria-hidden="true">*</span></span>
               <div class="pb-tiles" role="radiogroup" aria-labelledby="service-label" aria-required="true">
@@ -92,7 +92,7 @@ def component(title='Let&#39;s Take Care of Your Property', lead="Tell us about 
               <p class="error-message">Please choose a service.</p>
             </div>
             <div class="form-field pb-full" id="field-message">
-              <label for="message">Tell us about the job <span aria-hidden="true">*</span></label>
+              <label for="message">What needs doing? <span aria-hidden="true">*</span></label>
               <textarea id="message" name="message" rows="4" maxlength="5000" required aria-required="true" aria-describedby="message-hint" placeholder="For example: repaint the hallway and stairs, walls and woodwork."></textarea>
               <span class="hint" id="message-hint">A few lines is plenty: what needs doing, roughly how big, and any timing.</span>
               <p class="error-message">Please describe the work you need.</p>
@@ -106,7 +106,7 @@ def component(title='Let&#39;s Take Care of Your Property', lead="Tell us about 
               <span class="pb-label">Photos <span class="pb-optional">(optional, up to 5)</span></span>
               <label class="pb-dropzone" for="photos">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-6 6M12 2v6M9 5l3-3 3 3"/></svg>
-                <span><strong>Add photos of the job</strong><span class="pb-dropzone-sub">Photos help us quote accurately</span></span>
+                <span><strong>Add photos</strong><span class="pb-dropzone-sub">Photos help us quote accurately</span></span>
               </label>
               <input class="pb-file-input" type="file" id="photos" name="photos" accept="image/*" multiple>
               <ul class="pb-thumbs" id="photo-list" aria-live="polite"></ul>
@@ -157,7 +157,7 @@ def component(title='Let&#39;s Take Care of Your Property', lead="Tell us about 
           <h4>What happens next</h4>
           <ol class="pb-next-steps">
             <li><span>1</span>We review your details and any photos you sent.</li>
-            <li><span>2</span>We get in touch to talk through the job.</li>
+            <li><span>2</span>We get in touch to talk through the details.</li>
             <li><span>3</span>You receive a clear, written quote: free and with no obligation.</li>
           </ol>
           <div class="pb-success-actions">
@@ -194,7 +194,7 @@ if __name__ == '__main__':
         s = open(f, encoding='utf-8').read()
         m = re.search(r'<h2 class="pb-h2" id="quote-title">([^<]*)</h2>', s)
         title = m.group(1) if m else f'Get a Free Quote for {html.escape(svc)}'
-        replace_section(f, component(title=title, lead="Tell us about the job and we'll reply with a clear, free quote. No obligation.", preselect=svc))
+        replace_section(f, component(title=title, lead="Tell us what you need and we'll reply with a clear, free quote. No obligation.", preselect=svc))
     # contact page: replace the old two-column form + aside with the new section
     c = open('contact.html', encoding='utf-8').read()
     a = c.index('      <div class="grid grid-2 u-items-start u-gap-8">')
@@ -202,6 +202,6 @@ if __name__ == '__main__':
     c = c[:a] + c[b:]
     end = c.index('</main>')
     sec_end = c.rindex('</section>', 0, end) + len('</section>\n')
-    c = c[:sec_end] + '\n' + component(title='Request Your Free Quote', lead="Tell us about the job and we'll reply with a clear, free quote. No obligation.") + c[sec_end:]
+    c = c[:sec_end] + '\n' + component(title='Request Your Free Quote', lead="Tell us what you need and we'll reply with a clear, free quote. No obligation.") + c[sec_end:]
     open('contact.html', 'w', encoding='utf-8', newline='\n').write(c)
     print('done')
