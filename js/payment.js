@@ -122,7 +122,7 @@
             if (res.status === 400 && body && body.details) {
               throw new Error(body.details.join(" "));
             }
-            window.location.href = "payment-error.html";
+            window.location.href = "/payment-error";
           });
         })
         .catch(function (err) {

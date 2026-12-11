@@ -114,8 +114,8 @@ export async function onRequestPost(context) {
   params.append("payment_intent_data[description]", `Brilliant Beacon Services — ${reference} — ${name}`);
   params.append("payment_intent_data[metadata][customer_name]", name);
   params.append("payment_intent_data[metadata][reference]", reference);
-  params.append("success_url", `${origin}/payment-success.html?session_id={CHECKOUT_SESSION_ID}`);
-  params.append("cancel_url", `${origin}/payment-cancelled.html`);
+  params.append("success_url", `${origin}/payment-success?session_id={CHECKOUT_SESSION_ID}`);
+  params.append("cancel_url", `${origin}/payment-cancelled`);
 
   try {
     const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {

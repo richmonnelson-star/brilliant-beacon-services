@@ -86,7 +86,7 @@ async function emailReview(r, env) {
     r.comment,
     "",
     r.consent
-      ? "Approve or reject it at https://brilliantbeaconservices.co.uk/admin.html (Reviews tab). It is NOT on the website until you approve it."
+      ? "Approve or reject it at https://brilliantbeaconservices.co.uk/admin (Reviews tab). It is NOT on the website until you approve it."
       : "The customer did not agree to publication, so this review can't be shown on the website."
   ].join("\n");
   const res = await fetch("https://api.resend.com/emails", {
