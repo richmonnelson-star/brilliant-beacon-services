@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Our Services | Brilliant Beacon Services</title>
-<meta name="description" content="Home maintenance, cleaning, wardrobe repair & assembly, painting and decoration services from Brilliant Beacon Services — based in London, serving customers UK-wide.">
+<title>Maintenance, Cleaning &amp; Painting Services | Brilliant Beacon</title>
+<meta name="description" content="Explore our services: home maintenance, cleaning, wardrobe repair and assembly, painting, decoration and outdoor garden maintenance in London and the UK.">
 <link rel="canonical" href="https://brilliantbeaconservices.co.uk/services.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Our Services | Brilliant Beacon Services">
-<meta property="og:description" content="London-based home maintenance, cleaning, wardrobe repair & assembly, painting and decoration services.">
+<meta property="og:title" content="Maintenance, Cleaning &amp; Painting Services | Brilliant Beacon">
+<meta property="og:description" content="Explore our services: home maintenance, cleaning, wardrobe repair and assembly, painting, decoration and outdoor garden maintenance in London and the UK.">
 <meta property="og:url" content="https://brilliantbeaconservices.co.uk/services.html">
 <meta property="og:image" content="https://brilliantbeaconservices.co.uk/images/logo/brilliant-beacon-logo.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,18 +16,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/images/logo/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b1e3c">
+<meta name="theme-color" content="#17283D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Brilliant Beacon">
 
-<!-- Fonts: Montserrat for headings/buttons, Lato for body text -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.min.css?v=20261211a">
 <!-- Plausible Analytics: cookie-free, no personal data collected, no consent banner required under UK PECR/GDPR. -->
 <script defer data-domain="brilliantbeaconservices.co.uk" src="https://plausible.io/js/script.js"></script>
 <!-- Cloudflare Web Analytics -->
@@ -37,39 +34,51 @@
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html">
-      <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-      <span class="visually-hidden">Brilliant Beacon Services</span>
+<div class="pb-utility">
+  <div class="pb-wrap">
+    <span class="pb-utility-hours">Monday – Saturday, 7am – 9pm · London-based, working across the UK</span>
+    <span class="pb-utility-links"><a href="tel:+447448139783">+44 7448 139783</a><a href="mailto:info@brilliantbeaconservices.co.uk">info@brilliantbeaconservices.co.uk</a><a href="payment.html">Make a Payment</a></span>
+  </div>
+</div>
+<header class="pb-header">
+  <div class="pb-wrap">
+    <a class="pb-brand" href="index.html" aria-label="Brilliant Beacon Services home">
+      <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="119" height="58"></picture>
     </a>
-    <a class="header-phone" href="tel:+447448139783" aria-label="Call Brilliant Beacon Services on +44 7448 139783"><span class="header-phone-icon" aria-hidden="true">📞</span><span class="header-phone-text">+44 7448 139783</span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
-      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-    </button>
-    <nav class="main-nav" id="main-nav" aria-label="Primary">
+    <button class="pb-nav-toggle" type="button" aria-expanded="false" aria-controls="pb-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="pb-nav" id="pb-nav" aria-label="Primary">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html" aria-current="page">Services</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html">Contact</a></li>
+        <li><a class="pb-nav-link" href="index.html">Home</a></li>
+        <li><a class="pb-nav-link" href="about.html">About Us</a></li>
+        <li class="pb-has-sub">
+          <button class="pb-sub-toggle" type="button" aria-expanded="false" aria-controls="pb-sub-services">Services <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#B89B62" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <ul class="pb-sub" id="pb-sub-services">
+            <li><a href="home-maintenance.html">Home Maintenance</a></li>
+            <li><a href="cleaning.html">Cleaning</a></li>
+            <li><a href="wardrobe-repair-assembly.html">Wardrobe Repair &amp; Assembly</a></li>
+            <li><a href="painting.html">Painting</a></li>
+            <li><a href="decoration.html">Decoration</a></li>
+            <li><a href="outdoor-garden-maintenance.html">Outdoor &amp; Garden Maintenance</a></li>
+            <li><a href="services.html" aria-current="page">All services</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-nav-link" href="index.html#projects">Our Projects</a></li>
+        <li><a class="pb-nav-link" href="index.html#areas">Service Areas</a></li>
+        <li><a class="pb-nav-link" href="contact.html">Contact</a></li>
       </ul>
-      <div class="nav-cta">
-        <a class="btn btn-secondary on-light btn-sm" href="payment.html">Make a Payment</a>
-        <a class="btn btn-primary btn-sm" href="contact.html">Get a Quote</a>
-      </div>
+      <a class="pb-btn pb-btn-gold" href="contact.html">Request a Quote</a>
+      <a class="pb-nav-phone" href="tel:+447448139783">Call +44 7448 139783</a>
     </nav>
   </div>
-  <div class="nav-backdrop"></div>
 </header>
+<div class="pb-nav-backdrop"></div>
 
 <main id="main">
   <header class="page-header">
     <div class="container">
       <h1>Professional Home Services You Can Trust</h1>
       <p>We care for your home with precision, reliability and attention to detail — from maintenance and cleaning to painting, decoration and wardrobe repairs.</p>
-      <div class="hero-actions" style="justify-content:center; margin-top: var(--space-6);">
+      <div class="hero-actions u-actions-center">
         <a class="btn btn-primary" href="contact.html">Request Your Free Quote</a>
       </div>
     </div>
@@ -86,56 +95,66 @@
 
       <div class="grid grid-5">
         <article class="card" id="home-maintenance">
-          <div class="card-media"><img src="images/services/home-maintenance-appliance-repair.jpg" alt="Technician using a multimeter to test wiring on an open appliance control panel as part of a home maintenance job."></div>
+          <div class="card-media"><picture><source srcset="images/stock/bb-maintenance-drill-640.webp 640w, images/stock/bb-maintenance-drill-1280.webp 1280w" sizes="(min-width: 1000px) 400px, 100vw" type="image/webp"><img src="images/stock/bb-maintenance-drill-640.jpg" alt="Tradesman in safety glasses using a cordless drill at a workbench" width="640" height="480" loading="lazy"></picture></div>
           <div class="card-body">
             <h3>Home Maintenance</h3>
             <p>General upkeep and maintenance to keep your property safe, functional and looking its best. From fitted furniture to everyday fixes, we handle the jobs that keep your home running smoothly.</p>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm" href="contact.html">Request a Free Quote</a>
+              <a class="btn btn-primary btn-sm" href="home-maintenance.html">Learn more about Home Maintenance</a>
             </div>
           </div>
         </article>
 
         <article class="card" id="cleaning">
-          <div class="card-media"><img src="images/services/cleaning-hallway-mop.jpg" alt="Cleaner mopping a hallway floor, wearing gloves and a dust mask, with a bucket beside them."></div>
+          <div class="card-media"><picture><source srcset="images/stock/bb-cleaning-640.webp 640w, images/stock/bb-cleaning-1280.webp 1280w" sizes="(min-width: 1000px) 400px, 100vw" type="image/webp"><img src="images/stock/bb-cleaning-640.jpg" alt="Gloved hand wiping a white bathroom surface clean" width="640" height="427" loading="lazy"></picture></div>
           <div class="card-body">
             <h3>Professional Cleaning</h3>
             <p>Enjoy a fresh, clean and comfortable home without the stress. Our reliable cleaning service gives every room the care it deserves.</p>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm" href="contact.html">Request a Free Quote</a>
+              <a class="btn btn-primary btn-sm" href="cleaning.html">Learn more about Cleaning</a>
             </div>
           </div>
         </article>
 
         <article class="card" id="wardrobe-repair-assembly">
-          <div class="card-media"><img src="images/services/wardrobe-walkin-closet-shoes-drawers.jpg" alt="Fitted walk-in wardrobe with shoe shelving, hanging rails and drawer units."></div>
+          <div class="card-media"><picture><source srcset="images/stock/bb-wardrobe-finished-640.webp 640w, images/stock/bb-wardrobe-finished-1280.webp 1280w" sizes="(min-width: 1000px) 400px, 100vw" type="image/webp"><img src="images/stock/bb-wardrobe-finished-640.jpg" alt="Built-in white wardrobe in a bright, freshly finished bedroom" width="640" height="427" loading="lazy"></picture></div>
           <div class="card-body">
             <h3>Wardrobe Repair &amp; Assembly</h3>
             <p>From flat-pack assembly to fixing doors, hinges and runners, we get your wardrobes and fitted storage working properly again. Careful, precise work that leaves your room looking tidy and complete.</p>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm" href="contact.html">Request a Free Quote</a>
+              <a class="btn btn-primary btn-sm" href="wardrobe-repair-assembly.html">Learn more about Wardrobe Repair &amp; Assembly</a>
             </div>
           </div>
         </article>
 
         <article class="card" id="painting">
-          <div class="card-media"><img src="images/services/painting-wall-roller.jpg" alt="Decorator using a roller to apply paint to an interior wall."></div>
+          <div class="card-media"><picture><source srcset="images/stock/bb-painting-decorator-640.webp 640w, images/stock/bb-painting-decorator-1280.webp 1280w" sizes="(min-width: 1000px) 400px, 100vw" type="image/webp"><img src="images/stock/bb-painting-decorator-640.jpg" alt="Decorator with a paintbrush beside a stepladder" width="640" height="427" loading="lazy"></picture></div>
           <div class="card-body">
             <h3>Painting</h3>
             <p>Fresh, even coverage for walls, ceilings and woodwork, inside or out. We prepare every surface properly and finish it to a high standard.</p>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm" href="contact.html">Request a Free Quote</a>
+              <a class="btn btn-primary btn-sm" href="painting.html">Learn more about Painting</a>
             </div>
           </div>
         </article>
 
         <article class="card" id="decoration">
-          <div class="card-media"><img src="images/services/decoration-blue-accent-wall-room.jpg" alt="Freshly decorated room with a textured blue feature wall, white wainscoting and wood flooring."></div>
+          <div class="card-media"><picture><source srcset="images/stock/bb-premium-interior-640.webp 640w, images/stock/bb-premium-interior-1280.webp 1280w" sizes="(min-width: 1000px) 400px, 100vw" type="image/webp"><img src="images/stock/bb-premium-interior-640.jpg" alt="Elegant living room with a fireplace, mirror and soft neutral decor" width="640" height="427" loading="lazy"></picture></div>
           <div class="card-body">
             <h3>Decoration</h3>
             <p>Wallpapering, feature walls, decorative painting, ceiling finishes and bathroom decorating — the finishing touches that bring a room together, carried out carefully and tidily.</p>
             <div class="card-actions">
-              <a class="btn btn-primary btn-sm" href="contact.html">Request a Free Quote</a>
+              <a class="btn btn-primary btn-sm" href="decoration.html">Learn more about Decoration</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" id="outdoor-garden-maintenance">
+          <div class="card-media"><picture><source srcset="images/projects/outdoor-card-logs-640.webp 640w, images/projects/outdoor-card-logs-960.webp 960w" sizes="(min-width: 1000px) 380px, 100vw" type="image/webp"><img src="images/projects/outdoor-card-logs-640.jpg" alt="Cutting a felled tree trunk into logs with a chainsaw on a client's lawn" width="640" height="480" loading="lazy"></picture></div>
+          <div class="card-body">
+            <h3>Outdoor &amp; Garden Maintenance</h3>
+            <p>Lawn mowing, leaf raking and garden clear-ups, planting bed tidy-ups and patio pressure washing — so the outside of your property looks as cared for as the inside.</p>
+            <div class="card-actions">
+              <a class="btn btn-primary btn-sm" href="outdoor-garden-maintenance.html">Learn more about Outdoor &amp; Garden Maintenance</a>
             </div>
           </div>
         </article>
@@ -152,49 +171,49 @@
         <p>A selection of real photographs from completed jobs, including before-and-after examples.</p>
       </div>
 
-      <div class="grid grid-2" style="gap: var(--space-4); margin-bottom: var(--space-4);">
+      <div class="grid grid-2 u-ba-grid">
         <div class="before-after-pair">
           <figure>
-            <img src="images/before-after/garage-door-after.jpg" alt="Garage door after repainting, finished in fresh grey paint.">
+            <img width="1280" height="960" loading="lazy" src="images/projects/garage-after-1280.jpg" alt="Garage door after repainting, finished in fresh grey paint.">
             <figcaption>After</figcaption>
           </figure>
           <figure>
-            <img src="images/before-after/garage-door-before.jpg" alt="Garage door before repainting, showing worn and faded paintwork.">
+            <img width="960" height="1280" loading="lazy" src="images/projects/garage-before-1280.jpg" alt="Garage door before repainting, showing worn and faded paintwork.">
             <figcaption>Before</figcaption>
           </figure>
         </div>
         <div class="before-after-pair">
           <figure>
-            <img src="images/before-after/hallway-after.jpg" alt="Communal hallway after repainting, finished in fresh white and grey.">
+            <img width="960" height="1280" loading="lazy" src="images/projects/hallway-before-1280.jpg" alt="Communal hallway after repainting, with fresh white walls and new carpet.">
             <figcaption>After</figcaption>
           </figure>
           <figure>
-            <img src="images/before-after/hallway-before.jpg" alt="Communal hallway before repainting, showing scuffed and dated walls.">
-            <figcaption>Before</figcaption>
+            <img width="960" height="1280" loading="lazy" src="images/projects/hallway-after-1280.jpg" alt="Communal hallway during the work, with walls prepared and the floor protected by dust sheets.">
+            <figcaption>During</figcaption>
           </figure>
         </div>
       </div>
-      <p style="text-align:center; color: var(--color-text-muted); font-size: var(--fs-sm); margin-bottom: var(--space-7);">Garage door repaint (left) and communal hallway repaint (right).</p>
+      <p class="u-caption">Garage door repaint (left) and communal hallway repaint (right).</p>
 
       <div class="gallery-grid" id="services-gallery-grid">
         <button class="gallery-item" data-full="images/services/home-maintenance-bathroom-cabinet.jpg" data-caption="Built-in bathroom cabinetry.">
-          <img src="images/services/home-maintenance-bathroom-cabinet.jpg" alt="Built-in bathroom storage cabinet around a toilet." loading="lazy">
+          <img width="2048" height="1150" src="images/services/home-maintenance-bathroom-cabinet.jpg" alt="Built-in bathroom storage cabinet around a toilet." loading="lazy">
           <span class="gallery-item-caption">Bathroom cabinetry, built in</span>
         </button>
-        <button class="gallery-item" data-full="images/services/repairs-under-sink-plumbing.jpg" data-caption="Under-sink plumbing repair.">
-          <img src="images/services/repairs-under-sink-plumbing.jpg" alt="Brilliant Beacon Services repairing pipework under a kitchen sink." loading="lazy">
-          <span class="gallery-item-caption">Under-sink plumbing repair</span>
+        <button class="gallery-item" data-full="images/projects/staircase-hallway-1280.jpg" data-caption="Freshly painted staircase and hallway.">
+          <img width="482" height="640" src="images/projects/staircase-hallway-640.jpg" alt="Staircase and hallway with freshly painted white woodwork and walls." loading="lazy">
+          <span class="gallery-item-caption">Staircase and hallway, repainted</span>
         </button>
         <button class="gallery-item" data-full="images/gallery/gallery-staircase-led-lighting.jpg" data-caption="Staircase refit with LED step lighting.">
-          <img src="images/gallery/gallery-staircase-led-lighting.jpg" alt="Staircase fitted with new wood-effect treads, brass edging strips and LED step lights." loading="lazy">
+          <img width="480" height="640" src="images/projects/staircase-led-640.jpg" alt="Staircase fitted with new wood-effect treads, brass edging strips and LED step lights." loading="lazy">
           <span class="gallery-item-caption">Staircase refit, LED lighting</span>
         </button>
-        <button class="gallery-item" data-full="images/gallery/painted-front-door-brickwork.jpg" data-caption="Painted exterior brickwork and front door.">
-          <img src="images/gallery/painted-front-door-brickwork.jpg" alt="Painted grey brickwork and blue front door on a home in London." loading="lazy">
+        <button class="gallery-item" data-full="images/gallery/painted-front-door-brickwork-1280.jpg" data-caption="Painted exterior brickwork and front door.">
+          <img width="640" height="480" src="images/projects/front-door-640.jpg" alt="Painted grey brickwork and blue front door on a home in London." loading="lazy">
           <span class="gallery-item-caption">Front door and brickwork, repainted</span>
         </button>
-        <button class="gallery-item" data-full="images/gallery/gallery-brick-wall-construction.jpg" data-caption="New garden brick wall under construction.">
-          <img src="images/gallery/gallery-brick-wall-construction.jpg" alt="New brick garden wall being built, with the foundation trench still exposed alongside it." loading="lazy">
+        <button class="gallery-item" data-full="images/gallery/gallery-brick-wall-construction-1280.jpg" data-caption="New garden brick wall under construction.">
+          <img width="720" height="1280" src="images/gallery/gallery-brick-wall-construction-1280.jpg" alt="New brick garden wall being built, with the foundation trench still exposed alongside it." loading="lazy">
           <span class="gallery-item-caption">New garden brick wall</span>
         </button>
       </div>
@@ -212,47 +231,54 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-          <span>Brilliant Beacon Services</span>
-        </div>
-        <p>Home maintenance, cleaning, painting, decoration and wardrobe repairs for properties across the UK — proudly based in London.</p>
+<footer class="pb-footer" id="footer">
+  <div class="pb-wrap">
+    <div class="pb-footer-grid">
+      <div class="pb-footer-brand">
+        <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="115" height="56" loading="lazy"></picture>
+        <p>Home maintenance, cleaning, wardrobe repair and assembly, painting and decoration — proudly based in London, working across the UK.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2>Services</h2>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="home-maintenance.html">Home Maintenance</a></li>
+          <li><a href="cleaning.html">Cleaning</a></li>
+          <li><a href="wardrobe-repair-assembly.html">Wardrobe Repair &amp; Assembly</a></li>
+          <li><a href="painting.html">Painting</a></li>
+          <li><a href="decoration.html">Decoration</a></li>
+          <li><a href="outdoor-garden-maintenance.html">Outdoor &amp; Garden Maintenance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#projects">Our Projects</a></li>
+          <li><a href="index.html#areas">Service Areas</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
           <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
           <li><a href="payment.html">Make a Payment</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Legal</h4>
+        <h2>Contact</h2>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="cookies.html">Cookie Policy</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><a href="payment-terms.html">Payment Terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li class="footer-contact-text">128 City Road, London, EC1V 2NX, United Kingdom</li><li><a href="tel:+447448139783" class="footer-contact-highlight">+44 7448 139783</a></li><li class="footer-contact-text">Mon–Sat: 7am–9pm</li>
-          <li><a href="mailto:info@brilliantbeaconservices.co.uk" class="footer-contact-highlight">info@<wbr>brilliantbeaconservices<wbr>.co.uk</a></li>
+          <li><a href="tel:+447448139783">+44 7448 139783</a></li>
+          <li><a href="mailto:info@brilliantbeaconservices.co.uk">info@<wbr>brilliantbeaconservices.co.uk</a></li>
+          <li>128 City Road, London, EC1V 2NX, United Kingdom</li>
+          <li>Monday – Saturday, 7am – 9pm</li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> Brilliant Beacon Services. All rights reserved.</span>
-      <span>Brilliant Beacon Services Ltd is registered in England &amp; Wales, company number 17156886.</span>
+    <div class="pb-footer-bottom">
+      <span>&copy; <span id="year"></span> Brilliant Beacon Services Ltd · Registered in England &amp; Wales, company number 17156886 · <a href="https://ico.org.uk/ESDWebPages/Entry/ZC311460" target="_blank" rel="noopener">ICO registration ZC311460</a></span>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="payment-terms.html">Payment Terms</a></li>
+      </ul>
     </div>
   </div>
 </footer>
@@ -294,8 +320,8 @@
   <p class="chat-footer-note">Our assistant uses information about Brilliant Beacon Services only and can't guarantee prices or availability. For anything urgent, please use the Contact page.</p>
 </section>
 
-<script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
 <script src="js/chatbot.js" defer></script>
+<script src="js/premium.js?v=20261210b" defer></script>
 </body>
 </html>

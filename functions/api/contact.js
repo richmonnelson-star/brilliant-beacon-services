@@ -38,12 +38,22 @@
 const RECIPIENT_EMAIL = "info@brilliantbeaconservices.co.uk";
 const MAX_FIELD_LENGTH = 200;
 const MAX_MESSAGE_LENGTH = 5000;
+// Premium redesign (Dec 2026): optional photos, sent as email attachments only
+// (not stored in D1). Resized to max 1600px JPEG in the browser first.
+const MAX_PHOTOS = 5;
+const MAX_PHOTO_BASE64_TOTAL = 8 * 1024 * 1024;
+const MAX_REQUEST_BYTES = 9 * 1024 * 1024;
+const ALLOWED_CUSTOMER_TYPES = ["Homeowner", "Landlord", "Property manager", "Estate agent", "Other"];
 const ALLOWED_SERVICES = [
   "Home Maintenance",
   "Cleaning",
+  "Cleaning Services",
+  "Painting & Decorating",
+  "Home Improvements",
   "Wardrobe Repair & Assembly",
   "Painting",
   "Decoration",
+  "Outdoor & Garden Maintenance",
   "Multiple Services",
   "Other / Not Sure"
 ];
@@ -80,6 +90,27 @@ function validate(payload) {
   if (!payload.message || typeof payload.message !== "string" || !payload.message.trim() || payload.message.length > MAX_MESSAGE_LENGTH) {
     errors.push("A message is required.");
   }
+  if (payload.postcode && (typeof payload.postcode !== "string" || payload.postcode.length > 12 || !/^[A-Za-z0-9 ]+$/.test(payload.postcode))) {
+    errors.push("Postcode is invalid.");
+  }
+  if (payload.customerType && !ALLOWED_CUSTOMER_TYPES.includes(payload.customerType)) {
+    errors.push("Customer type is invalid.");
+  }
+  if (payload.photos !== undefined) {
+    if (!Array.isArray(payload.photos) || payload.photos.length > MAX_PHOTOS) {
+      errors.push("Too many photos.");
+    } else {
+      let total = 0;
+      for (const p of payload.photos) {
+        if (!p || typeof p.content !== "string" || !/^[A-Za-z0-9+/=]+$/.test(p.content)) {
+          errors.push("A photo could not be read.");
+          break;
+        }
+        total += p.content.length;
+      }
+      if (total > MAX_PHOTO_BASE64_TOTAL) errors.push("Photos are too large.");
+    }
+  }
 
   return errors;
 }
@@ -113,7 +144,11 @@ async function saveToDatabase(payload, env) {
       payload.telephone || null,
       payload.preferredContact || null,
       payload.service,
-      payload.message
+      [
+        payload.postcode ? `Postcode: ${payload.postcode}` : "",
+        payload.customerType ? `Customer type: ${payload.customerType}` : "",
+        payload.photoCount ? `Photos attached to email: ${payload.photoCount}` : ""
+      ].filter(Boolean).concat(payload.postcode || payload.customerType || payload.photoCount ? [""] : []).concat([payload.message]).join("\n")
     )
     .run();
 }
@@ -135,9 +170,12 @@ async function sendEmail(payload, env) {
     `Name: ${payload.name}`,
     `Email: ${payload.email}`,
     `Telephone: ${payload.telephone || "Not provided"}`,
+    `Property postcode: ${payload.postcode || "Not provided"}`,
+    `Customer type: ${payload.customerType || "Not specified"}`,
     `Preferred contact method: ${payload.preferredContact || "Not specified"}`,
     `Service: ${payload.service}`,
     `Message: ${payload.message}`,
+    `Photos attached: ${payload.attachments ? payload.attachments.length : 0}`,
     `Source: ${payload.source || "Website Contact Form"}`,
     `Date: ${now.toLocaleDateString("en-GB")}`,
     `Time: ${now.toLocaleTimeString("en-GB")}`
@@ -154,7 +192,8 @@ async function sendEmail(payload, env) {
       to: [RECIPIENT_EMAIL],
       reply_to: payload.email,
       subject: `New Enquiry: ${payload.service} — ${payload.name}`,
-      text: textBody
+      text: textBody,
+      ...(payload.attachments && payload.attachments.length ? { attachments: payload.attachments } : {})
     })
   });
 
@@ -169,7 +208,7 @@ export async function onRequestPost(context) {
 
   // Basic request-size guard
   const contentLength = request.headers.get("content-length");
-  if (contentLength && Number(contentLength) > 20000) {
+  if (contentLength && Number(contentLength) > MAX_REQUEST_BYTES) {
     return jsonResponse(413, { error: "Request too large" });
   }
 
@@ -197,8 +236,15 @@ export async function onRequestPost(context) {
     telephone: payload.telephone ? String(payload.telephone).trim() : "",
     preferredContact: payload.preferredContact ? String(payload.preferredContact).trim() : "",
     service: payload.service,
-    message: payload.message.trim()
+    message: payload.message.trim(),
+    postcode: payload.postcode ? String(payload.postcode).trim().toUpperCase() : "",
+    customerType: payload.customerType ? String(payload.customerType) : "",
+    photoCount: Array.isArray(payload.photos) ? payload.photos.length : 0
   };
+
+  const attachments = Array.isArray(payload.photos)
+    ? payload.photos.map(function (p, i) { return { filename: `enquiry-photo-${i + 1}.jpg`, content: p.content }; })
+    : [];
 
   const clean = {
     name: escapeHtml(raw.name),
@@ -207,6 +253,9 @@ export async function onRequestPost(context) {
     preferredContact: escapeHtml(raw.preferredContact),
     service: raw.service,
     message: escapeHtml(raw.message),
+    postcode: escapeHtml(raw.postcode),
+    customerType: escapeHtml(raw.customerType),
+    attachments: attachments,
     source: payload.source ? escapeHtml(String(payload.source).trim()) : "Website Contact Form"
   };
 

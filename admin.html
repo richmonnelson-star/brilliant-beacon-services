@@ -114,13 +114,31 @@
 
   #empty-state, #error-state { text-align: center; padding: 3rem 1rem; color: #666; }
   #error-state { color: #b3261e; }
+
+  /* Tabs + reviews moderation */
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; border-bottom: 1px solid var(--color-border); }
+  .tab { background: none; border: 0; border-bottom: 3px solid transparent; padding: 0.6rem 0.9rem; font: inherit; font-weight: 600; color: #555; cursor: pointer; width: auto; }
+  .tab[aria-selected="true"] { color: var(--color-primary); border-bottom-color: var(--color-accent); }
+  .badge { display: inline-block; min-width: 1.4em; padding: 0 0.4em; border-radius: 999px; background: #b3261e; color: #fff; font-size: 0.75rem; text-align: center; margin-left: 0.3rem; }
+  .review-card .stars { color: #b8962e; letter-spacing: 1px; }
+  .status-pill { display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.15rem 0.55rem; border-radius: 999px; margin-right: 0.4rem; }
+  .status-pending { background: #fff3cd; color: #6b4e00; }
+  .status-approved { background: #d6f0dc; color: #145c2a; }
+  .status-rejected { background: #eee; color: #555; }
+  .consent-no { background: #fde2e1; color: #8a1c14; }
+  .review-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .review-actions button { width: auto; padding: 0.4rem 0.9rem; font-size: 0.85rem; }
+  .review-actions .approve { background: #1e7b3c; }
+  .review-actions .reject { background: #6b6f76; }
+  .review-actions .delete { background: transparent; color: #b3261e; border: 1px solid #b3261e; }
+  .setup-note { background: #fff3cd; border: 1px solid #e6cf7a; padding: 1rem; border-radius: 6px; font-size: 0.9rem; line-height: 1.5; }
 </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Contact Form Enquiries</h1>
+    <h1>Enquiries &amp; Reviews</h1>
     <div class="sub">Brilliant Beacon Services — internal use only</div>
   </div>
   <button class="btn" id="logout-btn" hidden style="width:auto; padding:0.5rem 1rem; background:transparent; border:1px solid rgba(255,255,255,0.4); font-size:0.85rem;">Log out</button>
@@ -135,6 +153,11 @@
   </div>
 
   <div id="app-screen" hidden>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-enquiries" aria-selected="true" aria-controls="panel-enquiries">Enquiries</button>
+      <button class="tab" role="tab" id="tab-reviews" aria-selected="false" aria-controls="panel-reviews">Reviews <span class="badge" id="pending-badge" hidden></span></button>
+    </div>
+    <div id="panel-enquiries" role="tabpanel" aria-labelledby="tab-enquiries">
     <div class="toolbar">
       <div class="count" id="count-label"></div>
       <button class="btn" id="refresh-btn">Refresh</button>
@@ -142,10 +165,25 @@
     <div id="empty-state" hidden>No enquiries yet.</div>
     <div id="error-state" hidden></div>
     <div class="card-list" id="card-list"></div>
+    </div>
+    <div id="panel-reviews" role="tabpanel" aria-labelledby="tab-reviews" hidden>
+      <div class="toolbar">
+        <div class="count" id="reviews-count"></div>
+        <button class="btn" id="reviews-refresh">Refresh</button>
+      </div>
+      <div id="reviews-setup" class="setup-note" hidden>
+        <strong>One-time setup needed:</strong> the reviews table doesn't exist yet. In Cloudflare go to
+        Workers &amp; Pages → D1 → brilliant-beacon-db → Console, paste the contents of
+        <code>migrations/0002_reviews.sql</code> and click Execute. Then click Refresh.
+      </div>
+      <div id="reviews-empty" hidden>No reviews yet.</div>
+      <div id="reviews-error" hidden></div>
+      <div class="card-list" id="review-list"></div>
+    </div>
   </div>
 </main>
 
-<script src="/js/admin.js"></script>
+<script src="/js/admin.js?v=20261210r"></script>
 
 </body>
 </html>

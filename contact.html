@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Contact Us | Brilliant Beacon Services</title>
-<meta name="description" content="Get in touch with Brilliant Beacon Services, based in London EC1V and serving customers UK-wide, to request a quote or ask a question.">
+<title>Contact Us &amp; Request a Free Quote | Brilliant Beacon</title>
+<meta name="description" content="Contact Brilliant Beacon Services in London for a free quote on home maintenance, cleaning, painting or decoration. Call, email or send photos online.">
 <link rel="canonical" href="https://brilliantbeaconservices.co.uk/contact.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact Us | Brilliant Beacon Services">
-<meta property="og:description" content="Get in touch with our London-based team to request a quote or ask a question about our services.">
+<meta property="og:title" content="Contact Us &amp; Request a Free Quote | Brilliant Beacon">
+<meta property="og:description" content="Contact Brilliant Beacon Services in London for a free quote on home maintenance, cleaning, painting or decoration. Call, email or send photos online.">
 <meta property="og:url" content="https://brilliantbeaconservices.co.uk/contact.html">
 <meta property="og:image" content="https://brilliantbeaconservices.co.uk/images/logo/brilliant-beacon-logo.jpg">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -16,18 +16,15 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/images/logo/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#0b1e3c">
+<meta name="theme-color" content="#17283D">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Brilliant Beacon">
 
-<!-- Fonts: Montserrat for headings/buttons, Lato for body text -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/responsive.css">
+<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.min.css?v=20261211a">
 <!-- Plausible Analytics: cookie-free, no personal data collected, no consent banner required under UK PECR/GDPR. -->
 <script defer data-domain="brilliantbeaconservices.co.uk" src="https://plausible.io/js/script.js"></script>
 <!-- Cloudflare Web Analytics -->
@@ -37,32 +34,44 @@
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 
-<header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html">
-      <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-      <span class="visually-hidden">Brilliant Beacon Services</span>
+<div class="pb-utility">
+  <div class="pb-wrap">
+    <span class="pb-utility-hours">Monday – Saturday, 7am – 9pm · London-based, working across the UK</span>
+    <span class="pb-utility-links"><a href="tel:+447448139783">+44 7448 139783</a><a href="mailto:info@brilliantbeaconservices.co.uk">info@brilliantbeaconservices.co.uk</a><a href="payment.html">Make a Payment</a></span>
+  </div>
+</div>
+<header class="pb-header">
+  <div class="pb-wrap">
+    <a class="pb-brand" href="index.html" aria-label="Brilliant Beacon Services home">
+      <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="119" height="58"></picture>
     </a>
-    <a class="header-phone" href="tel:+447448139783" aria-label="Call Brilliant Beacon Services on +44 7448 139783"><span class="header-phone-icon" aria-hidden="true">📞</span><span class="header-phone-text">+44 7448 139783</span></a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
-      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
-    </button>
-    <nav class="main-nav" id="main-nav" aria-label="Primary">
+    <button class="pb-nav-toggle" type="button" aria-expanded="false" aria-controls="pb-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <nav class="pb-nav" id="pb-nav" aria-label="Primary">
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li><a class="pb-nav-link" href="index.html">Home</a></li>
+        <li><a class="pb-nav-link" href="about.html">About Us</a></li>
+        <li class="pb-has-sub">
+          <button class="pb-sub-toggle" type="button" aria-expanded="false" aria-controls="pb-sub-services">Services <svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#B89B62" stroke-width="1.5"><path d="M2 3.5l3 3 3-3"/></svg></button>
+          <ul class="pb-sub" id="pb-sub-services">
+            <li><a href="home-maintenance.html">Home Maintenance</a></li>
+            <li><a href="cleaning.html">Cleaning</a></li>
+            <li><a href="wardrobe-repair-assembly.html">Wardrobe Repair &amp; Assembly</a></li>
+            <li><a href="painting.html">Painting</a></li>
+            <li><a href="decoration.html">Decoration</a></li>
+            <li><a href="outdoor-garden-maintenance.html">Outdoor &amp; Garden Maintenance</a></li>
+            <li><a href="services.html">All services</a></li>
+          </ul>
+        </li>
+        <li><a class="pb-nav-link" href="index.html#projects">Our Projects</a></li>
+        <li><a class="pb-nav-link" href="index.html#areas">Service Areas</a></li>
+        <li><a class="pb-nav-link" href="contact.html" aria-current="page">Contact</a></li>
       </ul>
-      <div class="nav-cta">
-        <a class="btn btn-secondary on-light btn-sm" href="payment.html">Make a Payment</a>
-        <a class="btn btn-primary btn-sm" href="contact.html">Get a Quote</a>
-      </div>
+      <a class="pb-btn pb-btn-gold" href="contact.html">Request a Quote</a>
+      <a class="pb-nav-phone" href="tel:+447448139783">Call +44 7448 139783</a>
     </nav>
   </div>
-  <div class="nav-backdrop"></div>
 </header>
+<div class="pb-nav-backdrop"></div>
 
 <main id="main">
   <header class="page-header">
@@ -74,82 +83,92 @@
 
   <section id="get-in-touch">
     <div class="container">
-      <div style="max-width: 640px; margin-bottom: var(--space-6);">
+      <div class="u-intro">
         <h2>Get In Touch</h2>
         <p>Have a question, need a quote, or want to discuss a job before booking it in? Fill in the form below with a few details and a member of our team will get back to you, or email us directly using the button below if that's easier.</p>
         <a class="btn btn-secondary on-light" href="mailto:info@brilliantbeaconservices.co.uk">✉ Email Us Directly</a>
       </div>
 
-      <div class="grid grid-2" style="align-items:flex-start; gap: var(--space-8);">
+      <div class="grid grid-2 u-items-start u-gap-8">
         <div>
           <h3>Send an Enquiry</h3>
 
           <div class="form-status" id="form-status" role="status" hidden></div>
 
-          <form id="contact-form" novalidate>
-            <!-- Honeypot spam trap: real users never see or fill this field -->
-            <div class="hp-field" aria-hidden="true">
-              <label for="company-website">Leave this field blank</label>
-              <input type="text" id="company-website" name="company-website" tabindex="-1" autocomplete="off">
-            </div>
-
-            <div class="form-field" id="field-name">
-              <label for="name">Full Name <span aria-hidden="true">*</span></label>
-              <input type="text" id="name" name="name" autocomplete="name" required aria-required="true">
-              <p class="error-message" id="error-name">Please enter your full name.</p>
-            </div>
-
-            <div class="form-field" id="field-email">
-              <label for="email">Email Address <span aria-hidden="true">*</span></label>
-              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
-              <p class="error-message" id="error-email">Please enter a valid email address.</p>
-            </div>
-
-            <div class="form-field" id="field-telephone">
-              <label for="telephone">Telephone Number</label>
-              <input type="tel" id="telephone" name="telephone" autocomplete="tel">
-              <p class="hint">Optional, but helpful if you'd prefer we call you back.</p>
-            </div>
-
-            <div class="form-field" id="field-preferred-contact">
-              <label for="preferred-contact">Preferred Contact Method</label>
-              <select id="preferred-contact" name="preferredContact">
-                <option value="">No preference</option>
-                <option value="Email">Email</option>
-                <option value="Phone">Phone</option>
-              </select>
-              <p class="hint">Optional — let us know how you'd rather we reply.</p>
-            </div>
-
-            <div class="form-field" id="field-service">
-              <label for="service">Service Required <span aria-hidden="true">*</span></label>
-              <select id="service" name="service" required aria-required="true">
-                <option value="">Please select...</option>
-                <option value="Home Maintenance">Home Maintenance</option>
-                <option value="Cleaning">Cleaning</option>
-                <option value="Wardrobe Repair & Assembly">Wardrobe Repair &amp; Assembly</option>
-                <option value="Painting">Painting</option>
-                <option value="Decoration">Decoration</option>
-                <option value="Multiple Services">Multiple Services</option>
-                <option value="Other / Not Sure">Other / Not sure</option>
-              </select>
-              <p class="error-message" id="error-service">Please select a service.</p>
-            </div>
-
-            <div class="form-field" id="field-message">
-              <label for="message">Message <span aria-hidden="true">*</span></label>
-              <textarea id="message" name="message" rows="6" required aria-required="true"></textarea>
-              <p class="error-message" id="error-message-field">Please enter a message.</p>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-block" id="contact-submit">Send Enquiry</button>
-
-            <p class="hint" style="margin-top: var(--space-4);">
-              We only use the details you provide to respond to your enquiry. See our
-              <a href="privacy.html">Privacy Policy</a>, <a href="cookies.html">Cookie Policy</a> and
-              <a href="terms.html">Terms &amp; Conditions</a> for more information.
-            </p>
-          </form>
+          <form class="pb-form" id="contact-form" novalidate>
+        <div class="pb-honeypot" aria-hidden="true">
+          <label for="company-website">Leave this field empty</label>
+          <input type="text" id="company-website" name="company-website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="form-field" id="field-name">
+          <label for="name">Full name <span aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required aria-required="true">
+          <p class="error-message">Please enter your name.</p>
+        </div>
+        <div class="form-field" id="field-email">
+          <label for="email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
+          <p class="error-message">Please enter a valid email address.</p>
+        </div>
+        <div class="form-field">
+          <label for="telephone">Telephone</label>
+          <input type="tel" id="telephone" name="telephone" autocomplete="tel">
+        </div>
+        <div class="form-field" id="field-postcode">
+          <label for="postcode">Property postcode <span aria-hidden="true">*</span></label>
+          <input type="text" id="postcode" name="postcode" autocomplete="postal-code" autocapitalize="characters" maxlength="10" required aria-required="true">
+          <p class="error-message">Please enter the property postcode.</p>
+        </div>
+        <div class="form-field" id="field-service">
+          <label for="service">Service required <span aria-hidden="true">*</span></label>
+          <select id="service" name="service" required aria-required="true">
+            <option value="">Please select…</option>
+            <option value="Home Maintenance">Home Maintenance</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Wardrobe Repair &amp; Assembly">Wardrobe Repair &amp; Assembly</option>
+            <option value="Painting">Painting</option>
+            <option value="Decoration">Decoration</option>
+            <option value="Outdoor &amp; Garden Maintenance">Outdoor &amp; Garden Maintenance</option>
+            <option value="Multiple Services">Multiple Services</option>
+            <option value="Other / Not Sure">Other / Not sure</option>
+          </select>
+          <p class="error-message">Please choose a service.</p>
+        </div>
+        <div class="form-field">
+          <label for="customer-type">I am a…</label>
+          <select id="customer-type" name="customerType">
+            <option value="">Prefer not to say</option>
+            <option value="Homeowner">Homeowner</option>
+            <option value="Landlord">Landlord</option>
+            <option value="Property manager">Property manager</option>
+            <option value="Estate agent">Estate agent</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-field pb-full">
+          <label for="preferred-contact">Preferred contact method</label>
+          <select id="preferred-contact" name="preferredContact">
+            <option value="">No preference</option>
+            <option value="Email">Email</option>
+            <option value="Phone">Phone</option>
+          </select>
+        </div>
+        <div class="form-field pb-full" id="field-message">
+          <label for="message">Describe the work <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+          <p class="error-message">Please describe the work you need.</p>
+        </div>
+        <div class="form-field pb-full" id="field-photos">
+          <label for="photos">Photos (optional, up to 5)</label>
+          <input type="file" id="photos" name="photos" accept="image/*" multiple>
+          <span class="hint">Photos help us quote accurately. They're resized on your device and sent to us by email only.</span>
+          <ul class="pb-photo-list" id="photo-list" aria-live="polite"></ul>
+          <p class="error-message" id="photos-error">Please choose up to 5 photos.</p>
+        </div>
+        <p class="pb-privacy">We use your details only to respond to your enquiry and prepare your quote. See our <a href="privacy.html">Privacy Policy</a>.</p>
+        <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        <button type="submit" class="pb-btn pb-btn-navy" id="contact-submit">Request Your Free Quote</button>
+      </form>
         </div>
 
         <aside>
@@ -163,7 +182,8 @@
             <p>You can also use the chat assistant on this website for general questions or to start a quote request.</p>
           </div>
 
-          <div class="info-box" style="margin-top: var(--space-6);">
+          <!-- Social accounts not live yet: hidden until real profile links exist (premium redesign, Dec 2026) -->
+          <div class="info-box u-mt-6" hidden>
             <h3>Follow Us <span class="coming-soon-badge">Coming Soon</span></h3>
             <p>We're setting up our official social media accounts. Once they're confirmed, you'll be able to follow Brilliant Beacon Services here.</p>
             <ul class="social-links-pending" aria-label="Social media accounts, coming soon">
@@ -180,47 +200,54 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand">
-          <img src="images/logo/brilliant-beacon-logo-header.png" alt="Brilliant Beacon Services logo">
-          <span>Brilliant Beacon Services</span>
-        </div>
-        <p>Home maintenance, cleaning, painting, decoration and wardrobe repairs for properties across the UK — proudly based in London.</p>
+<footer class="pb-footer" id="footer">
+  <div class="pb-wrap">
+    <div class="pb-footer-grid">
+      <div class="pb-footer-brand">
+        <picture><source srcset="images/logo/logo-header-260.webp" type="image/webp"><img src="images/logo/logo-header-260.png" alt="Brilliant Beacon Services" width="115" height="56" loading="lazy"></picture>
+        <p>Home maintenance, cleaning, wardrobe repair and assembly, painting and decoration — proudly based in London, working across the UK.</p>
       </div>
       <div>
-        <h4>Site</h4>
+        <h2>Services</h2>
         <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li><a href="home-maintenance.html">Home Maintenance</a></li>
+          <li><a href="cleaning.html">Cleaning</a></li>
+          <li><a href="wardrobe-repair-assembly.html">Wardrobe Repair &amp; Assembly</a></li>
+          <li><a href="painting.html">Painting</a></li>
+          <li><a href="decoration.html">Decoration</a></li>
+          <li><a href="outdoor-garden-maintenance.html">Outdoor &amp; Garden Maintenance</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="index.html#projects">Our Projects</a></li>
+          <li><a href="index.html#areas">Service Areas</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
           <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
           <li><a href="payment.html">Make a Payment</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
-        <h4>Legal</h4>
+        <h2>Contact</h2>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="cookies.html">Cookie Policy</a></li>
-          <li><a href="terms.html">Terms &amp; Conditions</a></li>
-          <li><a href="payment-terms.html">Payment Terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li class="footer-contact-text">128 City Road, London, EC1V 2NX, United Kingdom</li><li><a href="tel:+447448139783" class="footer-contact-highlight">+44 7448 139783</a></li><li class="footer-contact-text">Mon–Sat: 7am–9pm</li>
-          <li><a href="mailto:info@brilliantbeaconservices.co.uk" class="footer-contact-highlight">info@<wbr>brilliantbeaconservices<wbr>.co.uk</a></li>
+          <li><a href="tel:+447448139783">+44 7448 139783</a></li>
+          <li><a href="mailto:info@brilliantbeaconservices.co.uk">info@<wbr>brilliantbeaconservices.co.uk</a></li>
+          <li>128 City Road, London, EC1V 2NX, United Kingdom</li>
+          <li>Monday – Saturday, 7am – 9pm</li>
         </ul>
       </div>
     </div>
-    <div class="footer-bottom">
-      <span>&copy; <span id="year"></span> Brilliant Beacon Services. All rights reserved.</span>
-      <span>Brilliant Beacon Services Ltd is registered in England &amp; Wales, company number 17156886.</span>
+    <div class="pb-footer-bottom">
+      <span>&copy; <span id="year"></span> Brilliant Beacon Services Ltd · Registered in England &amp; Wales, company number 17156886 · <a href="https://ico.org.uk/ESDWebPages/Entry/ZC311460" target="_blank" rel="noopener">ICO registration ZC311460</a></span>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="cookies.html">Cookie Policy</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+        <li><a href="payment-terms.html">Payment Terms</a></li>
+      </ul>
     </div>
   </div>
 </footer>
@@ -251,9 +278,9 @@
   <p class="chat-footer-note">Our assistant uses information about Brilliant Beacon Services only and can't guarantee prices or availability. For anything urgent, please use the Contact page.</p>
 </section>
 
-<script src="js/navigation.js" defer></script>
 <script src="js/main.js" defer></script>
-<script src="js/contact.js" defer></script>
+<script src="js/contact.js?v=20261210" defer></script>
 <script src="js/chatbot.js" defer></script>
+<script src="js/premium.js?v=20261210b" defer></script>
 </body>
 </html>
