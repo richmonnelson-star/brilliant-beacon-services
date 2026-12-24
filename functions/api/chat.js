@@ -15,8 +15,8 @@
  * Uses OpenAI's Responses API (https://api.openai.com/v1/responses), which
  * is OpenAI's current recommended endpoint for new integrations. The model
  * name is set via the OPENAI_MODEL environment variable, defaulting to
- * "gpt-5-mini" — a small, low-cost model suitable for a simple support
- * chatbot. OpenAI's model lineup moves quickly, so before going live it's
+ * "gpt-6-luna" — a small, low-cost model suitable for a simple support
+ * chatbot (OpenAI shut down the previous default, gpt-5-mini, on 11 Dec 2026). OpenAI's model lineup moves quickly, so before going live it's
  * worth checking https://platform.openai.com/docs/models for the current
  * cheapest/recommended small model and setting OPENAI_MODEL accordingly if
  * a newer, cheaper option exists.
@@ -31,6 +31,7 @@
 
 const MAX_MESSAGE_LENGTH = 2000;
 const MAX_MESSAGES = 20;
+const MAX_OUTPUT_TOKENS = 2000; // cost ceiling for one reply
 
 // ---------------------------------------------------------------------------
 // Knowledge base — confirmed facts only. Keep this in sync with the site.
@@ -43,7 +44,9 @@ maintenance, cleaning, painting, decoration and wardrobe repair business.
 CONFIRMED FACTS YOU MAY SHARE:
 - Services offered: Home Maintenance, Cleaning, Wardrobe Repair & Assembly,
   Painting, Decoration (Decoration covers wallpapering, feature walls,
-  decorative painting, and ceiling and bathroom finishing touches).
+  decorative painting, and ceiling and bathroom finishing touches), Outdoor &
+  Garden Maintenance (lawn mowing, leaf raking and clear-ups, planting bed
+  tidy-ups and weeding, patio pressure washing).
 - Service area: UK-wide.
 - Legal business name: Brilliant Beacon Services Ltd (company number 17156886).
 - Business address: 128 City Road, London, EC1V 2NX, United Kingdom.
@@ -54,7 +57,14 @@ CONFIRMED FACTS YOU MAY SHARE:
   by asking you to collect their details for a human follow-up.
 - Payments: PayPal, card payment, and bank transfer are supported where
   configured — see the website's Payment page for current availability.
-- The company does not have published prices, reviews, certifications,
+- Landlord app: the company also runs Beacon Properties Hub, an online app for
+  UK landlords and property managers to organise properties, repairs,
+  documents, certificate dates and costs. It is at
+  https://app.brilliantbeaconservices.co.uk and in the website menu as
+  "Landlord App". The Free plan covers one property and needs no card. Paid
+  plans and the iPhone and Android apps are coming soon. You cannot see
+  anyone's Beacon account; for account help, give the contact email.
+- The company does not have published prices for its property services, reviews, certifications,
   awards, years-of-experience figure, or guarantee terms confirmed in this
   system yet.
 
@@ -127,7 +137,7 @@ async function callAIProvider(messages, env) {
     throw new Error("OPENAI_API_KEY is not configured");
   }
 
-  const model = env.OPENAI_MODEL || "gpt-5-mini";
+  const model = env.OPENAI_MODEL || "gpt-6-luna";
 
   const input = [
     { type: "message", role: "developer", content: [{ type: "input_text", text: KNOWLEDGE_BASE }] },
@@ -135,7 +145,9 @@ async function callAIProvider(messages, env) {
       return {
         type: "message",
         role: msg.role,
-        content: [{ type: "input_text", text: msg.content }]
+        // Plain text works for both roles. OpenAI rejects "input_text" parts on
+        // assistant messages, which broke every reply after the first one.
+        content: msg.content
       };
     })
   ];
@@ -146,11 +158,14 @@ async function callAIProvider(messages, env) {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${apiKey}`
     },
-    body: JSON.stringify({ model, input })
+    body: JSON.stringify({ model, input, store: false, max_output_tokens: MAX_OUTPUT_TOKENS })
   });
 
   if (!response.ok) {
-    throw new Error(`OpenAI responded with status ${response.status}`);
+    // Log OpenAI's short error code only (e.g. expired key, no credit).
+    const detail = await response.json().catch(() => null);
+    const code = (detail && detail.error && (detail.error.code || detail.error.type)) || "unknown";
+    throw new Error(`OpenAI responded with status ${response.status} (${code})`);
   }
 
   const data = await response.json();
