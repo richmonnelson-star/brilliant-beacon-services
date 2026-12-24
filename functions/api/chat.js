@@ -57,8 +57,9 @@ CONFIRMED FACTS YOU MAY SHARE:
 - Contact email: info@brilliantbeaconservices.co.uk
 - Contact phone: +44 7448 139783
 - Opening hours: Monday to Saturday, 7am to 9pm. Closed Sundays.
-- Quotes: customers can request a quote via the Contact page, phone, email, or
-  by asking you to collect their details for a human follow-up.
+- Quotes: customers can request a quote with the form on the Contact page (the
+  only way to add photos), by phone, by email, or by asking you to pass their
+  details to the team.
 - Payments: PayPal, card payment, and bank transfer are supported where
   configured — see the website's Payment page for current availability.
 - Landlord app: the company also runs Beacon Properties Hub, an online app for
@@ -80,9 +81,53 @@ STRICT RULES:
   don't have that information confirmed and offer to connect the customer
   with the team via the Contact page or by collecting their details.
 - Keep answers short, friendly, and focused on Brilliant Beacon Services.
-- If the user wants to book work or get a firm price, direct them to request
-  a quote via the Contact page rather than attempting to give one yourself.
+- If the user wants to book work or get a firm price, never give one yourself.
+  Offer to pass their details to the team, or point them to the Contact page.
+
+PASSING DETAILS TO THE TEAM (tool: send_enquiry_to_team):
+- Use it when the visitor wants a quote, a call back or a person to contact them.
+- You need: their name, a phone number OR an email address, and what they need.
+  A postcode is helpful but optional. Ask for everything missing in ONE short
+  message.
+- As soon as you have those, call the tool. Do not ask them to confirm again.
+- Only use details the visitor typed in this chat. Never guess or invent any.
+- Never say that details were sent, passed on or saved unless you call the tool.
+- Do not send the same enquiry twice.
+- Never ask for passwords, codes, or card or bank details.
 `;
+
+const ENQUIRY_EMAIL = "info@brilliantbeaconservices.co.uk";
+const ENQUIRY_LIMIT_PER_HOUR = 3;
+const ENQUIRY_SERVICES = [
+  "Home Maintenance",
+  "Cleaning",
+  "Wardrobe Repair & Assembly",
+  "Painting",
+  "Decoration",
+  "Outdoor & Garden Maintenance",
+  "Multiple Services",
+  "Other / Not Sure"
+];
+
+const ENQUIRY_TOOL = {
+  type: "function",
+  name: "send_enquiry_to_team",
+  description: "Sends the visitor's contact details and request to the Brilliant Beacon Services team, who will contact them.",
+  strict: true,
+  parameters: {
+    type: "object",
+    additionalProperties: false,
+    required: ["name", "phone", "email", "postcode", "service", "message"],
+    properties: {
+      name: { type: "string", description: "The visitor's name, as they typed it." },
+      phone: { type: ["string", "null"], description: "Phone number exactly as typed, or null." },
+      email: { type: ["string", "null"], description: "Email address exactly as typed, or null." },
+      postcode: { type: ["string", "null"], description: "Property postcode, or null." },
+      service: { type: "string", enum: ENQUIRY_SERVICES },
+      message: { type: "string", description: "What the visitor needs, in one to four plain sentences, using only what they said." }
+    }
+  }
+};
 
 function jsonResponse(statusCode, body) {
   return new Response(JSON.stringify(body), {
@@ -130,12 +175,137 @@ function extractReplyText(data) {
   return null;
 }
 
+/** Returns the enquiry the model wants to send, or null for a normal reply. */
+function extractEnquiry(data) {
+  if (!data || !Array.isArray(data.output)) return null;
+  const call = data.output.find((item) => item && item.type === "function_call" && item.name === ENQUIRY_TOOL.name);
+  if (!call) return null;
+  try {
+    return JSON.parse(call.arguments) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function cleanLine(value, max) {
+  return typeof value === "string" ? value.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) : "";
+}
+
+/**
+ * Checks the enquiry on the server. A phone number or email address is only
+ * accepted if the visitor really typed it, so the model can't invent one.
+ */
+function checkEnquiry(raw, messages) {
+  const typed = messages.filter((m) => m.role === "user").map((m) => m.content);
+  const typedText = typed.join("\n").toLowerCase();
+  const enquiry = {
+    name: cleanLine(raw.name, 200),
+    phone: cleanLine(raw.phone, 40),
+    email: cleanLine(raw.email, 200),
+    postcode: cleanLine(raw.postcode, 12).toUpperCase(),
+    service: ENQUIRY_SERVICES.includes(raw.service) ? raw.service : "Other / Not Sure",
+    message: typeof raw.message === "string" ? raw.message.trim().slice(0, 2000) : ""
+  };
+
+  const digits = enquiry.phone.replace(/\D/g, "");
+  // Compare the last 9 digits, so 07448... and +44 7448... are the same number.
+  const phoneOk = digits.length >= 9 && digits.length <= 15 &&
+    typed.some((text) => text.replace(/\D/g, "").includes(digits.slice(-9)));
+  if (!phoneOk) enquiry.phone = "";
+
+  const emailOk = /^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]+$/.test(enquiry.email) &&
+    typedText.includes(enquiry.email.toLowerCase());
+  if (!emailOk) enquiry.email = "";
+
+  return enquiry.name && enquiry.message && (enquiry.phone || enquiry.email) ? enquiry : null;
+}
+
+async function saveEnquiry(enquiry, env) {
+  if (!env.DB) throw new Error("DB binding is not configured");
+  await env.DB.prepare(
+    `INSERT INTO contact_submissions (name, email, telephone, preferred_contact, service, message)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).bind(
+    enquiry.name,
+    enquiry.email || "Not provided",
+    enquiry.phone || null,
+    enquiry.phone && !enquiry.email ? "Phone" : (!enquiry.phone ? "Email" : null),
+    enquiry.service,
+    ["Sent from: website chat", enquiry.postcode ? `Postcode: ${enquiry.postcode}` : "", "", enquiry.message]
+      .filter((line, i) => line || i === 2).join("\n")
+  ).run();
+}
+
+async function emailEnquiry(enquiry, env) {
+  if (!env.RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${env.RESEND_API_KEY}`
+    },
+    body: JSON.stringify({
+      from: "Brilliant Beacon Services <no-reply@brilliantbeaconservices.co.uk>",
+      to: [ENQUIRY_EMAIL],
+      ...(enquiry.email ? { reply_to: enquiry.email } : {}),
+      subject: `New chat enquiry: ${enquiry.service} — ${enquiry.name}`,
+      text: [
+        "New enquiry from the website chat",
+        "",
+        `Name: ${enquiry.name}`,
+        `Telephone: ${enquiry.phone || "Not provided"}`,
+        `Email: ${enquiry.email || "Not provided"}`,
+        `Property postcode: ${enquiry.postcode || "Not provided"}`,
+        `Service: ${enquiry.service}`,
+        `What they need: ${enquiry.message}`,
+        "",
+        `Received: ${new Date().toLocaleString("en-GB", { timeZone: "Europe/London" })} (UK time)`,
+        "The chat assistant wrote the \"What they need\" text from the conversation. Please check the details with the customer."
+      ].join("\n")
+    })
+  });
+  if (!response.ok) throw new Error(`Resend responded with status ${response.status}`);
+}
+
+/** Sends the enquiry and returns what the visitor is told. Never claims success unless it worked. */
+async function handleEnquiry(raw, messages, request, env) {
+  const enquiry = checkEnquiry(raw, messages);
+  if (!enquiry) {
+    return "To pass this to our team, please tell me your name, a phone number or email address, and what you need done.";
+  }
+
+  if (env.DB) {
+    try {
+      const count = await addOne(env.DB, `enquiry:${await visitorCode(request, env)}`, Math.floor(Date.now() / 1000) + 3600);
+      if (count > ENQUIRY_LIMIT_PER_HOUR) {
+        return "I've already passed on several messages from you. If there is something else, please call us on +44 7448 139783 or email info@brilliantbeaconservices.co.uk.";
+      }
+    } catch (err) {
+      console.error("chat.js enquiry limit failed:", err && err.message ? err.message : err);
+    }
+  }
+
+  // Same rule as the contact form: it counts as received if either one works.
+  const results = await Promise.allSettled([saveEnquiry(enquiry, env), emailEnquiry(enquiry, env)]);
+  results.forEach((r, i) => {
+    if (r.status === "rejected") {
+      console.error(`chat.js enquiry ${i ? "email" : "DB"} error:`, r.reason && r.reason.message ? r.reason.message : r.reason);
+    }
+  });
+  if (results.every((r) => r.status === "rejected")) {
+    return "Sorry, I couldn't pass your details to our team. Please call us on +44 7448 139783, email info@brilliantbeaconservices.co.uk or use the Contact page.";
+  }
+
+  const where = [enquiry.phone, enquiry.email].filter(Boolean).join(" or ");
+  return `Thank you, ${enquiry.name}. I've passed your details to our team. They will contact you on ${where}. We're open Monday to Saturday, 7am to 9pm. If you have photos of the job, you can send them to info@brilliantbeaconservices.co.uk.`;
+}
+
 /**
  * Calls OpenAI's Responses API. Fails gracefully (throws, caught by the
  * handler below) if OPENAI_API_KEY isn't configured yet, rather than
  * silently pretending to work.
  */
-async function callAIProvider(messages, env) {
+async function callAIProvider(messages, request, env) {
   const apiKey = env.OPENAI_API_KEY;
   if (!apiKey) {
     throw new Error("OPENAI_API_KEY is not configured");
@@ -162,7 +332,7 @@ async function callAIProvider(messages, env) {
       "Content-Type": "application/json",
       "Authorization": `Bearer ${apiKey}`
     },
-    body: JSON.stringify({ model, input, store: false, max_output_tokens: MAX_OUTPUT_TOKENS })
+    body: JSON.stringify({ model, input, store: false, max_output_tokens: MAX_OUTPUT_TOKENS, tools: [ENQUIRY_TOOL], parallel_tool_calls: false })
   });
 
   if (!response.ok) {
@@ -173,6 +343,9 @@ async function callAIProvider(messages, env) {
   }
 
   const data = await response.json();
+  const enquiry = extractEnquiry(data);
+  if (enquiry) return handleEnquiry(enquiry, messages, request, env);
+
   const reply = extractReplyText(data);
 
   if (!reply) {
@@ -180,6 +353,17 @@ async function callAIProvider(messages, env) {
   }
 
   return reply;
+}
+
+/** A scrambled code for this visitor that changes every hour (never the IP address itself). */
+async function visitorCode(request, env) {
+  const hour = new Date().toISOString().slice(0, 13);
+  let ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  // One home or phone connection has many IPv6 addresses: count the network.
+  if (ip.includes(":")) ip = ip.split(":").slice(0, 4).join(":");
+  const bytes = new TextEncoder().encode(`${hour}|${ip}|${env.OPENAI_API_KEY || ""}`);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
 async function addOne(db, key, expiresAt) {
@@ -200,23 +384,14 @@ async function isOverLimit(request, env) {
   if (!env.DB) return false;
   try {
     const now = Math.floor(Date.now() / 1000);
-    const iso = new Date(now * 1000).toISOString();
-    const hour = iso.slice(0, 13);
-    const day = iso.slice(0, 10);
+    const day = new Date(now * 1000).toISOString().slice(0, 10);
 
     await env.DB.batch([
       env.DB.prepare("CREATE TABLE IF NOT EXISTS chat_usage (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL)"),
       env.DB.prepare("DELETE FROM chat_usage WHERE expires_at < ?1").bind(now)
     ]);
 
-    let ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    // One home or phone connection has many IPv6 addresses: count the network.
-    if (ip.includes(":")) ip = ip.split(":").slice(0, 4).join(":");
-    const bytes = new TextEncoder().encode(`${hour}|${ip}|${env.OPENAI_API_KEY || ""}`);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const visitor = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
-
-    if (await addOne(env.DB, `visitor:${visitor}`, now + 3600) > VISITOR_LIMIT_PER_HOUR) return true;
+    if (await addOne(env.DB, `visitor:${await visitorCode(request, env)}`, now + 3600) > VISITOR_LIMIT_PER_HOUR) return true;
     return await addOne(env.DB, `site:${day}`, now + 2 * 86400) > SITE_LIMIT_PER_DAY;
   } catch (err) {
     console.error("chat.js limit check failed:", err && err.message ? err.message : err);
@@ -246,7 +421,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    const reply = await callAIProvider(messages, env);
+    const reply = await callAIProvider(messages, request, env);
     return jsonResponse(200, { reply });
   } catch (err) {
     // Never leak internal error details or stack traces to the client.
