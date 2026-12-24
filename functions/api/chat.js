@@ -65,7 +65,7 @@ CONFIRMED FACTS YOU MAY SHARE:
   UK landlords and property managers to organise properties, repairs,
   documents, certificate dates and costs. It is at
   https://app.brilliantbeaconservices.co.uk and in the website menu as
-  "Landlord App". The Free plan covers one property and needs no card. Paid
+  "Beacon Properties Hub". The Free plan covers one property and needs no card. Paid
   plans and the iPhone and Android apps are coming soon. You cannot see
   anyone's Beacon account; for account help, give the contact email.
 - The company does not have published prices for its property services, reviews, certifications,

@@ -601,3 +601,11 @@ img[src*="images/team/"] { object-position: center 6%; }
   .pb-progress li + li::before { width: 16px; }
   .pb-quote-card-head { gap: 14px; }
 }
+
+/* Seven menu items: tighter spacing on small laptops so they stay on one line. */
+.pb-nav a.pb-nav-link { white-space: nowrap; }
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .pb-nav { gap: 18px; }
+  .pb-nav > ul { gap: 17px; }
+  .pb-nav .pb-btn { padding: 0 18px; }
+}
