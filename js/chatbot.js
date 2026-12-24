@@ -39,10 +39,28 @@
     }
   }
 
+  // Makes our own web addresses and email address clickable in replies.
+  // Built from text nodes, never innerHTML, and only for our own domain.
+  var OWN_LINK = /(https:\/\/(?:app\.|www\.)?brilliantbeaconservices\.co\.uk(?:\/[A-Za-z0-9\-_\/#]*)?|info@brilliantbeaconservices\.co\.uk)(?![A-Za-z0-9.\-]*[A-Za-z0-9])/g;
+
+  function appendWithLinks(el, text) {
+    var last = 0;
+    text.replace(OWN_LINK, function (match, group, index) {
+      el.appendChild(document.createTextNode(text.slice(last, index)));
+      var a = document.createElement("a");
+      a.href = match.indexOf("@") > -1 ? "mailto:" + match : match;
+      a.textContent = match.replace("https://", "");
+      el.appendChild(a);
+      last = index + match.length;
+      return match;
+    });
+    el.appendChild(document.createTextNode(text.slice(last)));
+  }
+
   function renderMessage(role, text) {
     var div = document.createElement("div");
     div.className = "chat-message " + role;
-    div.textContent = text;
+    if (role === "bot") appendWithLinks(div, text); else div.textContent = text;
     messagesEl.appendChild(div);
     messagesEl.scrollTop = messagesEl.scrollHeight;
     return div;

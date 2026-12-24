@@ -33,6 +33,10 @@ const MAX_MESSAGE_LENGTH = 2000;
 const MAX_MESSAGES = 20;
 const MAX_OUTPUT_TOKENS = 2000; // cost ceiling for one reply
 
+// Usage limits, so one visitor or a robot can't use up the OpenAI credit.
+const VISITOR_LIMIT_PER_HOUR = 20;
+const SITE_LIMIT_PER_DAY = 300;
+
 // ---------------------------------------------------------------------------
 // Knowledge base — confirmed facts only. Keep this in sync with the site.
 // Anything not covered here should be answered with "please contact our team".
@@ -178,6 +182,48 @@ async function callAIProvider(messages, env) {
   return reply;
 }
 
+async function addOne(db, key, expiresAt) {
+  const row = await db.prepare(
+    "INSERT INTO chat_usage (key, count, expires_at) VALUES (?1, 1, ?2) " +
+    "ON CONFLICT(key) DO UPDATE SET count = count + 1 RETURNING count"
+  ).bind(key, expiresAt).first();
+  return row.count;
+}
+
+/**
+ * Counts this message in D1 and says whether a limit is reached. The IP
+ * address itself is never stored: only a scrambled code that changes every
+ * hour, deleted after it expires. If the database is unavailable the chat
+ * still answers (the prepaid OpenAI credit is the final ceiling).
+ */
+async function isOverLimit(request, env) {
+  if (!env.DB) return false;
+  try {
+    const now = Math.floor(Date.now() / 1000);
+    const iso = new Date(now * 1000).toISOString();
+    const hour = iso.slice(0, 13);
+    const day = iso.slice(0, 10);
+
+    await env.DB.batch([
+      env.DB.prepare("CREATE TABLE IF NOT EXISTS chat_usage (key TEXT PRIMARY KEY, count INTEGER NOT NULL, expires_at INTEGER NOT NULL)"),
+      env.DB.prepare("DELETE FROM chat_usage WHERE expires_at < ?1").bind(now)
+    ]);
+
+    let ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    // One home or phone connection has many IPv6 addresses: count the network.
+    if (ip.includes(":")) ip = ip.split(":").slice(0, 4).join(":");
+    const bytes = new TextEncoder().encode(`${hour}|${ip}|${env.OPENAI_API_KEY || ""}`);
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const visitor = Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+
+    if (await addOne(env.DB, `visitor:${visitor}`, now + 3600) > VISITOR_LIMIT_PER_HOUR) return true;
+    return await addOne(env.DB, `site:${day}`, now + 2 * 86400) > SITE_LIMIT_PER_DAY;
+  } catch (err) {
+    console.error("chat.js limit check failed:", err && err.message ? err.message : err);
+    return false;
+  }
+}
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -191,6 +237,12 @@ export async function onRequestPost(context) {
   const messages = sanitiseMessages(body.messages);
   if (!messages || !messages.length) {
     return jsonResponse(400, { error: "Invalid or missing messages" });
+  }
+
+  if (await isOverLimit(request, env)) {
+    return jsonResponse(200, {
+      reply: "Our chat assistant has reached its limit for now. Please try again later, or contact our team at info@brilliantbeaconservices.co.uk or +44 7448 139783."
+    });
   }
 
   try {
