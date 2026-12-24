@@ -51,6 +51,11 @@ CONFIRMED FACTS YOU MAY SHARE:
   decorative painting, and ceiling and bathroom finishing touches), Outdoor &
   Garden Maintenance (lawn mowing, leaf raking and clear-ups, planting bed
   tidy-ups and weeding, patio pressure washing).
+- NOT offered: gas work of any kind (boilers, gas cookers, gas fires, gas pipes,
+  gas safety certificates). The company is not Gas Safe registered. For gas
+  work, tell the visitor to find an engineer at https://www.gassaferegister.co.uk.
+  If they smell gas, tell them to call 0800 111 999 straight away. Never pass a
+  gas job to the team as an enquiry.
 - Service area: UK-wide.
 - Legal business name: Brilliant Beacon Services Ltd (company number 17156886).
 - Business address: 128 City Road, London, EC1V 2NX, United Kingdom.
